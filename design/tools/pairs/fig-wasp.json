@@ -1,0 +1,87 @@
+[
+ {
+  "name": "ink/bg",
+  "fg": "ink",
+  "bg": "bg"
+ },
+ {
+  "name": "ink/card",
+  "fg": "ink",
+  "bg": "card"
+ },
+ {
+  "name": "muted/bg",
+  "fg": "muted",
+  "bg": "bg"
+ },
+ {
+  "name": "muted/card",
+  "fg": "muted",
+  "bg": "card"
+ },
+ {
+  "name": "green/bg (link)",
+  "fg": "green",
+  "bg": "bg"
+ },
+ {
+  "name": "green/card",
+  "fg": "green",
+  "bg": "card"
+ },
+ {
+  "name": "coral/bg",
+  "fg": "coral",
+  "bg": "bg"
+ },
+ {
+  "name": "coral/card",
+  "fg": "coral",
+  "bg": "card"
+ },
+ {
+  "name": "green-deep/green-tint",
+  "fg": "green-deep",
+  "bg": "green-tint"
+ },
+ {
+  "name": "coral/coral-tint",
+  "fg": "coral",
+  "bg": "coral-tint"
+ },
+ {
+  "name": "ochre-ink/ochre-tint",
+  "fg": "ochre-ink",
+  "bg": "ochre-tint"
+ },
+ {
+  "name": "ink/th-bg",
+  "fg": "ink",
+  "bg": "th-bg"
+ },
+ {
+  "name": "hdr-ink/green-deep",
+  "fg": "hdr-ink",
+  "bg": "green-deep"
+ },
+ {
+  "name": "hdr-soft/green-deep",
+  "fg": "hdr-soft",
+  "bg": "green-deep"
+ },
+ {
+  "name": "hdr-link/green-deep",
+  "fg": "hdr-link",
+  "bg": "green-deep"
+ },
+ {
+  "name": "hdr-stat/green-deep",
+  "fg": "hdr-stat",
+  "bg": "green-deep"
+ },
+ {
+  "name": "card/green (button)",
+  "fg": "card",
+  "bg": "green"
+ }
+]

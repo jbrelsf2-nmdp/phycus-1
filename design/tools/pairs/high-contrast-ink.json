@@ -1,0 +1,47 @@
+[
+ {
+  "name": "ink/bg",
+  "fg": "ink",
+  "bg": "bg"
+ },
+ {
+  "name": "muted/bg",
+  "fg": "muted",
+  "bg": "bg"
+ },
+ {
+  "name": "muted/tint",
+  "fg": "muted",
+  "bg": "tint"
+ },
+ {
+  "name": "green/bg (link)",
+  "fg": "green",
+  "bg": "bg"
+ },
+ {
+  "name": "green-ink/green",
+  "fg": "green-ink",
+  "bg": "green"
+ },
+ {
+  "name": "ink/badge",
+  "fg": "ink",
+  "bg": "badge"
+ },
+ {
+  "name": "none-ink/none-bg",
+  "fg": "none-ink",
+  "bg": "none-bg"
+ },
+ {
+  "name": "ink/hover",
+  "fg": "ink",
+  "bg": "hover"
+ },
+ {
+  "name": "edge/bg (control border, 3:1 non-text)",
+  "fg": "edge",
+  "bg": "bg"
+ }
+]
