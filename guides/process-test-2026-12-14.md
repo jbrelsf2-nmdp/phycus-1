@@ -45,8 +45,9 @@ renormalised, gzip CSV with `Haplo,Count,Freq`. Folder: `release-test/`.
   (`A*01:01` = 2), not the number of loci. Setting it to the locus count gives one warning per locus.
   → Rename or document it.
 - **F3. `hfx-verify-release` cannot check a subset.** A data user who downloads one HFX file gets
-  25 FAIL lines and exit 1 while their file is OK. → Add `--only-present` (or make missing entries
-  a warning when checking a subset).
+  25 FAIL lines and exit 1 while their file is OK. → Correction 2026-12-15: `hfx-verify-release --only <name>.hfx ...` already exists on hfx-tools
+  `main` and does this when you name the files. A convenience flag `--only-present` (check whatever
+  is in the folder) is on branch `jbrelsf2-nmdp/hfx-tools:fix/verify-release-subset`, not merged.
 - **F4. TLS on networks with inspection proxies.** On the NMDP network (Cisco Umbrella) every download
   failed with `CERTIFICATE_VERIFY_FAILED`, because Python does not use the macOS keychain. Fix:
   export the keychain roots to a PEM and set `SSL_CERT_FILE`. → Troubleshooting note in the user guide.
