@@ -3,69 +3,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PHYCUS - HFX catalog</title>
+<title>PHYCUS - HFX catalog (Canopy design)</title>
 <style>
-  :root { --ink:#1f2933; --muted:#616e7c; --line:#d9dee3; --bg:#f6f7f9; --card:#fff; --accent:#3b4cca; --warn-bg:#fff6e0; --warn-line:#e0b34a; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
-  a { color:var(--accent); }
-  .wrap { max-width:1280px; margin:0 auto; padding:0 20px 40px; }
-  header.site { background:#23294d; color:#fff; padding:28px 0 24px; }
-  header.site h1 { margin:0 0 4px; font-size:1.9rem; }
-  header.site p { margin:0; opacity:.9; }
-  header.site nav { margin-top:14px; display:flex; gap:18px; flex-wrap:wrap; }
-  header.site a { color:#cdd5ff; }
-  .notice { background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:6px; padding:10px 14px; margin:20px 0; font-size:.92rem; }
-  h2 { font-size:1.2rem; margin:28px 0 10px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
-  .card h3 { margin:0 0 6px; font-size:1.05rem; }
-  .card dl { display:grid; grid-template-columns:auto 1fr; gap:3px 12px; margin:10px 0 0; font-size:.88rem; }
+  /* PHYCUS design: Canopy. Light and airy: white, sage and deep teal with a sunlit yellow accent. Clean and modern. */
+  :root { --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; --display:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; --h1-track:-.02em; --h1-weight:800; --bg:#ffffff; --ink:#16302e; --muted:#5d726f; --line:#e1ebe6; --card:#ffffff; --link:#1b6b66; --accent:#1b4d4a; --on-accent:#ffffff; --btn-ink:#1b4d4a; --h2:#1b4d4a; --leaf:#8fb996; --leaf2:#6fa07a; --vein:#1b4d4a; --bark:#6b4f3a; --fruit:#7b3f6e; --fruit-hi:#c07aa8; --hdr-bg:linear-gradient(180deg,#eef6f0 0%,#ffffff 100%); --hdr-ink:#16302e; --hdr-link:#1b6b66; --hdr-rule:#d5e6dc; --hdr-stat:#1b4d4a; --notice-bg:#fff8dc; --notice-line:#f2c94c; --notice-ink:#4d3e0c; --badge-bg:#e6f2ea; --badge-ink:#1b4d4a; --lic-bg:#fdf1c7; --lic-ink:#5a4508; --none-bg:#fde2dc; --none-ink:#7a2a1a; --th-bg:#f4f9f6; --th-ink:#1b4d4a; --row-line:#eef4f0; --row-hover:#f7fbf8; --detail-bg:#fafcfb; --input-bg:#ffffff; --radius:12px; --shadow:0 1px 3px rgba(22,48,46,.06); --bullet-radius:50% 0; --bullet-rot:rotate(45deg); }
+
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:var(--font); background:var(--bg); color:var(--ink); line-height:1.5; }
+  a { color:var(--link); }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 22px 44px; }
+  header.site { background:var(--hdr-bg); color:var(--hdr-ink); padding:30px 0 0; position:relative; overflow:hidden; }
+  header.site .brand { display:flex; align-items:center; gap:16px; }
+  header.site .emblem { width:64px; height:64px; flex:none; }
+  header.site h1 { margin:0; font-family:var(--display); font-size:2.3rem; letter-spacing:var(--h1-track); font-weight:var(--h1-weight); }
+  header.site p.tag { margin:2px 0 0; opacity:.92; max-width:760px; }
+  header.site nav { margin:16px 0 0; display:flex; gap:20px; flex-wrap:wrap; font-size:.95rem; }
+  header.site nav a { color:var(--hdr-link); text-decoration:none; border-bottom:1px solid transparent; }
+  header.site nav a:hover { border-bottom-color:currentColor; }
+  .stats { display:flex; gap:28px; flex-wrap:wrap; margin:22px 0 0; padding:14px 0 18px; border-top:1px solid var(--hdr-rule); }
+  .stats div { display:flex; flex-direction:column; }
+  .stats b { font-family:var(--display); font-size:1.55rem; font-variant-numeric:tabular-nums; color:var(--hdr-stat); }
+  .stats span { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; opacity:.8; }
+  header.site .roots { display:block; width:100%; height:40px; color:var(--hdr-ink); margin-top:-6px; }
+  .notice { background:var(--notice-bg); border-left:4px solid var(--notice-line); border-radius:var(--radius); padding:10px 14px; margin:22px 0; font-size:.9rem; color:var(--notice-ink); }
+  h2 { font-family:var(--display); font-size:1.35rem; margin:30px 0 12px; color:var(--h2); }
+  h2::before { content:""; display:inline-block; width:12px; height:12px; margin-right:9px; border-radius:var(--bullet-radius); background:var(--accent); vertical-align:middle; transform:var(--bullet-rot); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); border-top:4px solid var(--accent); }
+  .card h3 { margin:0 0 8px; font-family:var(--display); font-size:1.08rem; }
+  .card dl { display:grid; grid-template-columns:auto 1fr; gap:3px 12px; margin:12px 0 0; font-size:.88rem; }
   .card dt { color:var(--muted); } .card dd { margin:0; overflow-wrap:anywhere; }
-  .badge { display:inline-block; border-radius:4px; padding:1px 7px; font-size:.8rem; background:#e8eaf6; color:#2c3a9e; margin-right:4px; }
-  .badge.lic { background:#fdecc8; color:#6b4500; } .badge.none { background:#fbdada; color:#8a1c1c; }
-  .controls { display:flex; flex-wrap:wrap; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:12px; }
-  .controls label { display:flex; flex-direction:column; font-size:.8rem; color:var(--muted); gap:3px; }
-  .controls input, .controls select { padding:6px 8px; border:1px solid var(--line); border-radius:4px; font-size:.9rem; min-width:170px; }
-  .tablewrap { background:var(--card); border:1px solid var(--line); border-radius:8px; overflow-x:auto; }
+  .badge { display:inline-block; border-radius:999px; padding:1px 9px; font-size:.78rem; background:var(--badge-bg); color:var(--badge-ink); margin-right:4px; }
+  .badge.lic { background:var(--lic-bg); color:var(--lic-ink); } .badge.none { background:var(--none-bg); color:var(--none-ink); }
+  .controls { display:flex; flex-wrap:wrap; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:12px; margin-bottom:12px; box-shadow:var(--shadow); }
+  .controls label { display:flex; flex-direction:column; font-size:.78rem; color:var(--muted); gap:3px; text-transform:uppercase; letter-spacing:.04em; }
+  .controls input, .controls select { padding:7px 9px; border:1px solid var(--line); border-radius:calc(var(--radius) / 2); font-size:.92rem; min-width:180px; background:var(--input-bg); color:var(--ink); }
+  .controls input:focus, .controls select:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .tablewrap { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow-x:auto; box-shadow:var(--shadow); }
   table { width:100%; border-collapse:collapse; font-size:.9rem; }
-  th, td { padding:9px 12px; text-align:left; border-bottom:1px solid #eceff2; vertical-align:top; }
-  th { background:#fafbfc; white-space:nowrap; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--row-line); vertical-align:top; }
+  th { background:var(--th-bg); color:var(--th-ink); white-space:nowrap; }
   th button { all:unset; cursor:pointer; font-weight:600; }
   th button:focus-visible { outline:2px solid var(--accent); }
+  tbody tr.row:hover td { background:var(--row-hover); }
   td.num { text-align:right; font-variant-numeric:tabular-nums; }
   tr.hidden, tr.detail[hidden] { display:none; }
-  tr.detail td { background:#fafbfc; }
+  tr.detail td { background:var(--detail-bg); }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
-  .grid h4 { margin:0 0 6px; font-size:.95rem; }
+  .grid h4 { margin:0 0 6px; font-size:.95rem; color:var(--h2); }
   .grid dl { display:grid; grid-template-columns:auto 1fr; gap:3px 10px; margin:0; font-size:.85rem; }
   .grid dt { color:var(--muted); } .grid dd { margin:0; overflow-wrap:anywhere; }
-  .cite { background:#fff; border:1px solid var(--line); border-radius:4px; padding:8px; font-size:.85rem; }
-  .btn { display:inline-block; border:1px solid var(--accent); color:var(--accent); background:#fff; border-radius:4px; padding:3px 9px; font-size:.82rem; cursor:pointer; text-decoration:none; margin:2px 4px 2px 0; }
-  .btn.primary { background:var(--accent); color:#fff; }
+  .cite { background:var(--card); border:1px solid var(--line); border-radius:calc(var(--radius) / 2); padding:8px; font-size:.85rem; }
+  .btn { display:inline-block; border:1px solid var(--accent); color:var(--btn-ink); background:transparent; border-radius:999px; padding:3px 11px; font-size:.82rem; cursor:pointer; text-decoration:none; margin:2px 4px 2px 0; }
+  .btn.primary { background:var(--accent); color:var(--on-accent); }
   .muted { color:var(--muted); } code { font-size:.82rem; }
-  footer { color:var(--muted); font-size:.85rem; text-align:center; margin-top:36px; }
+  footer { color:var(--muted); font-size:.85rem; text-align:center; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
+
+  .intro { margin:26px 0 6px; }
+  .intro .mission { font-family:var(--display); font-size:1.18rem; line-height:1.55; max-width:900px; margin:0 0 18px; color:var(--h2); }
+  .paths { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+  .paths article { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 16px; box-shadow:var(--shadow); display:flex; flex-direction:column; }
+  .paths h3 { margin:0 0 8px; font-family:var(--display); font-size:1.05rem; color:var(--h2); }
+  .paths p { margin:0 0 12px; font-size:.92rem; flex:1; }
+  .paths .steps { margin:0 0 12px; padding-left:1.2em; font-size:.92rem; flex:1; }
+  .paths .steps li { margin:2px 0; }
+  .paths .btn { align-self:flex-start; }
+
+  header.site { border-bottom:1px solid var(--line); }
+  .card { border-top:1px solid var(--line); border-left:4px solid var(--accent); }
+
+  /* ---- Canopy polish ---- */
+  :root { --sun:#f2c94c; --sun-soft:#fff3c4; --field-line:#7a9a86; --focus:#1b4d4a; --measure:68ch; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { font-size:1rem; line-height:1.6; }
+  .skip { position:absolute; left:-999px; top:8px; background:var(--accent); color:var(--on-accent); padding:8px 14px; border-radius:8px; z-index:10; }
+  .skip:focus { left:12px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid var(--focus); outline-offset:2px; border-radius:4px; }
+  a:focus-visible, button:focus-visible { box-shadow:0 0 0 5px var(--sun); }
+  .wrap { padding:0 clamp(16px,4vw,32px) 48px; }
+  header.site { padding:clamp(22px,4vw,40px) 0 0; border-bottom:0; background:linear-gradient(180deg,#e9f4ec 0%,#f6faf7 70%,#ffffff 100%); border-top:5px solid var(--sun); }
+  header.site .brand { gap:18px; align-items:center; }
+  header.site .emblem { width:72px; height:72px; }
+  header.site h1 { font-size:clamp(2rem,5vw,2.8rem); line-height:1.05; letter-spacing:.02em; color:var(--accent); }
+  header.site p.tag { opacity:1; color:#2c4a47; font-size:1.05rem; max-width:62ch; margin-top:6px; }
+  header.site nav { gap:6px 22px; margin-top:18px; font-size:.95rem; font-weight:500; }
+  header.site nav a { padding:4px 0; border-bottom:2px solid transparent; }
+  header.site nav a:hover { border-bottom-color:var(--sun); }
+  .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin-top:26px; padding:0; border:1px solid var(--hdr-rule); border-bottom:0; border-radius:var(--radius) var(--radius) 0 0; background:#fff; overflow:hidden; }
+  .stats div { padding:14px 18px 16px; border-left:1px solid var(--hdr-rule); border-bottom:4px solid var(--sun); }
+  .stats div:first-child { border-left:0; }
+  .stats b { font-size:clamp(1.35rem,3vw,1.9rem); line-height:1.15; }
+  .stats span { opacity:1; color:var(--muted); font-size:.75rem; font-weight:600; letter-spacing:.08em; }
+  header.site .roots { display:none; }
+  main.wrap { padding-top:8px; }
+  .intro { margin-top:34px; }
+  .intro .mission { font-size:clamp(1.1rem,2.2vw,1.3rem); line-height:1.6; max-width:var(--measure); font-weight:500; color:var(--ink); }
+  .intro .mission a { font-weight:600; }
+  .paths { gap:20px; }
+  .paths article { border-top:4px solid var(--accent); padding:22px 22px 20px; }
+  .paths article:nth-child(2) { background:#f4f9f6; border-top-color:var(--sun); }
+  .paths h3 { font-size:1.15rem; }
+  .paths p, .paths .steps { font-size:.97rem; line-height:1.6; }
+  .paths .steps li { margin:5px 0; }
+  .btn { padding:7px 16px; font-size:.9rem; font-weight:600; border-width:1.5px; min-height:36px; line-height:1.3; }
+  .btn:hover { background:var(--badge-bg); }
+  .btn.primary:hover { background:#143c3a; }
+  .notice { border-left:5px solid var(--sun); font-size:.93rem; line-height:1.55; padding:12px 16px; margin:30px 0 8px; }
+  h2 { font-size:1.5rem; margin:44px 0 14px; letter-spacing:-.01em; }
+  h2::before { background:var(--sun); border:2px solid var(--accent); width:14px; height:14px; }
+  .cards { gap:20px; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); }
+  .card { border:1px solid var(--line); border-left:4px solid var(--accent); padding:20px 22px; }
+  .card h3 { font-size:1.15rem; line-height:1.3; margin-bottom:10px; }
+  .card dl { font-size:.92rem; gap:6px 14px; }
+  .card dt { font-weight:600; }
+  .card p { margin:14px 0 0; font-size:.92rem; }
+  .badge { font-size:.8rem; font-weight:600; padding:2px 10px; }
+  .controls { padding:16px; gap:14px 16px; align-items:flex-end; }
+  .controls label { font-weight:600; letter-spacing:.05em; font-size:.75rem; flex:1 1 180px; }
+  .controls input, .controls select { min-width:0; width:100%; min-height:42px; border:1.5px solid var(--field-line); font-size:1rem; }
+  .controls input:focus, .controls select:focus { outline:3px solid var(--focus); outline-offset:1px; }
+  table { font-size:.95rem; }
+  th, td { padding:12px 14px; }
+  thead th { position:sticky; top:0; z-index:1; border-bottom:2px solid var(--leaf2); font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; }
+  th button { font-weight:700; text-transform:inherit; letter-spacing:inherit; padding:2px 0; }
+  th button::after { content:" \2195"; color:var(--muted); font-weight:400; }
+  th button:hover { text-decoration:underline; text-decoration-color:var(--sun); text-decoration-thickness:2px; text-underline-offset:3px; }
+  tbody tr.row:nth-child(4n+3) td { background:#fbfdfc; }
+  tbody tr.row:hover td { background:var(--sun-soft); }
+  td.num { font-weight:500; }
+  tr.detail > td { padding:20px 22px; border-left:4px solid var(--sun); }
+  .grid h4 { font-size:.8rem; text-transform:uppercase; letter-spacing:.07em; margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  .grid dl { font-size:.9rem; gap:5px 12px; }
+  .grid dt { font-weight:600; }
+  .cite { font-size:.9rem; margin-bottom:8px; line-height:1.5; }
+  code { overflow-wrap:anywhere; }
+  #count { font-weight:700; }
+  p.count { padding:12px 14px; margin:0; font-size:.9rem; }
+  footer { margin-top:56px; padding:22px 0 8px; line-height:1.6; }
+  tr.hidden, tr.detail[hidden] { display:none !important; }
+
+  @media (max-width:860px) {
+    .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .stats div:nth-child(3) { border-left:0; }
+    .stats div:nth-child(n+3) { border-top:1px solid var(--hdr-rule); }
+  }
+  @media (max-width:640px) {
+    header.site .emblem { width:52px; height:52px; }
+    header.site .brand { gap:12px; }
+    .controls label { flex-basis:100%; }
+    .tablewrap { border:0; background:transparent; box-shadow:none; overflow:visible; }
+    table, tbody { display:block; }
+    thead { position:absolute; left:-9999px; }
+    tr.row { display:block; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:var(--radius); margin:0 0 12px; padding:6px 0; box-shadow:var(--shadow); }
+    tr.row td { display:grid; grid-template-columns:7.5rem 1fr; gap:10px; border:0; padding:6px 14px; background:transparent !important; text-align:left; }
+    tr.row td::before { content:attr(data-label); color:var(--muted); font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; padding-top:2px; }
+    tr.row td.num { text-align:left; }
+    tr.detail { display:block; margin:-6px 0 14px; }
+    tr.detail > td { display:block; border:1px solid var(--line); border-radius:var(--radius); padding:16px; }
+    p.count { padding-left:0; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  @media print {
+    @page { margin:14mm; }
+    body { font-size:10.5pt; color:#000; }
+    header.site { background:none; border-top:3px solid #000; }
+    header.site nav, .controls, .btn, .skip, .show-collection, th button::after, td:last-child { display:none !important; }
+    .stats { border:1px solid #999; }
+    .card, .paths article, tr.row { break-inside:avoid; box-shadow:none; }
+    tr.detail[hidden] { display:none !important; }
+    .tablewrap { overflow:visible; border:0; }
+    thead th { position:static; }
+    a { color:#000; text-decoration:underline; }
+    a[href^="http"]::after { content:" (" attr(href) ")"; font-size:8pt; color:#444; word-break:break-all; }
+    .intro .paths a.btn { display:none; }
+  }
 </style>
 </head>
 <body>
+<a class="skip" href="#datasets">Skip to datasets</a>
 {%- macro fmt(n) -%}{{ "{:,}".format(n) if n is not none else "unknown" }}{%- endmacro -%}
 {%- macro licbadge(l) -%}
   <span class="badge {{ 'none' if l.status == 'none' else 'lic' }}">{{ l.identifier if l.identifier else "no license declared" }}</span>
 {%- endmacro -%}
 <header class="site"><div class="wrap">
-  <h1>PHYCUS</h1>
-  <p>Public Haplotype Frequency Curation Service: a catalog of HFX haplotype frequency datasets.</p>
-  <nav>
+  <div class="brand">
+    <svg class="emblem" viewBox="0 0 64 64" role="img" aria-label="PHYCUS ficus leaf emblem">
+  <path d="M32 4C17 14 10 28 12 42c2 10 10 17 20 18 10-1 18-8 20-18 2-14-5-28-20-38z" fill="var(--leaf)" stroke="var(--vein)" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="50" cy="12" r="6" fill="var(--sun)" stroke="var(--vein)" stroke-width="1.5"/>
+  <path d="M32 8v52" stroke="var(--vein)" stroke-width="2" fill="none"/>
+  <path d="M32 20l-10 6M32 20l10 6M32 30l-13 7M32 30l13 7M32 40l-12 7M32 40l12 7" stroke="var(--vein)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</svg>
+    <div>
+      <h1>PHYCUS</h1>
+      <p class="tag">Public Haplotype Frequency Curation Service: a catalog of HFX haplotype frequency datasets.</p>
+    </div>
+  </div>
+  <nav aria-label="Project links">
     {% for url in catalog.communities %}<a href="{{ url }}">SIP community on Zenodo</a>{% endfor %}
     <a href="https://github.com/societyforimmunepolymorphism/phycus">Source code</a>
     <a href="catalog.json">catalog.json</a>
   </nav>
+  <div class="stats" role="list" aria-label="Catalog totals">
+    <div role="listitem"><b>{{ catalog.statistics.datasets }}</b><span>datasets</span></div>
+    <div role="listitem"><b>{{ catalog.statistics.collections }}</b><span>collections</span></div>
+    <div role="listitem"><b>{{ fmt(catalog.collections|map(attribute='detailed_cohort_total')|select|sum) }}</b><span>individuals</span></div>
+    <div role="listitem"><b>{{ fmt(catalog.datasets|map(attribute='haplotypes')|select|sum) }}</b><span>haplotypes</span></div>
+  </div>
 </div></header>
 
 <main class="wrap">
+  <section class="intro" aria-labelledby="mission">
+    <p class="mission" id="mission">An open, community-run catalog of immunogenetic haplotype frequencies.
+    Every dataset is described in the <a href="https://github.com/societyforimmunepolymorphism/hfx">HFX standard</a>,
+    archived on Zenodo with a DOI, and reviewed by curators of the Society for Immune Polymorphism.</p>
+    <div class="paths">
+      <article>
+        <h3>For researchers</h3>
+        <p>Find frequency datasets by population, loci and license. Download complete, untrimmed
+        frequencies, check them against published checksums, and cite them by DOI.</p>
+        <a class="btn primary" href="#datasets">Browse datasets</a>
+        <a class="btn" href="https://github.com/societyforimmunepolymorphism/hfx-tools#readme">Tools and guide</a>
+      </article>
+      <article>
+        <h3>For contributors</h3>
+        <ol class="steps"><li>Package your frequencies as HFX</li><li>Archive them on Zenodo</li>
+        <li>Submit a small HFX file to PHYCUS</li><li>A curator reviews and publishes</li></ol>
+        <a class="btn primary" href="https://github.com/societyforimmunepolymorphism/hfx-tools/blob/main/docs/zenodo-publishing.md">How to contribute</a>
+      </article>
+      <article>
+        <h3>For funders and partners</h3>
+        <p>Shared, versioned and citable frequency data supports transplant donor matching and
+        population genetics. PHYCUS is governed by a neutral scientific society, and its code is
+        open, so any region or registry can run its own instance.</p>
+        <a class="btn primary" href="https://github.com/societyforimmunepolymorphism">About the project</a>
+      </article>
+    </div>
+  </section>
+
   <div class="notice">{{ catalog.license_notice }}</div>
 
-  <h2>Collections</h2>
+  <h2 id="collections">Collections</h2>
   <div class="cards">
   {% for c in catalog.collections %}
     <section class="card" id="collection-{{ c.id }}">
@@ -114,14 +291,14 @@
     {% set lic = d.license.data %}
     <tr class="row" data-collection="{{ d.collection }}" data-level="{{ d.population_level or '' }}" data-license="{{ lic.identifier or 'none' }}"
         data-text="{{ [d.population, d.population_name, d.broad_group, d.hfx_file, d.loci|join(' '), d.identifiers.data_doi, d.identifiers.publication_doi, d.method, d.data_source]|select|join(' ')|lower }}">
-      <td><strong>{{ d.population }}</strong>{% if d.population_name %}<br><span class="muted">{{ d.population_name }}</span>{% endif %}
+      <td data-label="Population"><strong>{{ d.population }}</strong>{% if d.population_name %}<br><span class="muted">{{ d.population_name }}</span>{% endif %}
         {% if d.broad_group and d.population_level == 'detailed' %}<br><span class="muted">in {{ d.broad_group }}</span>{% endif %}</td>
-      <td>{{ d.population_level or 'unknown' }}</td>
-      <td class="num" data-sort="{{ d.cohort_size if d.cohort_size is not none else -1 }}">{{ fmt(d.cohort_size) }}</td>
-      <td class="num" data-sort="{{ d.haplotypes if d.haplotypes is not none else -1 }}">{{ fmt(d.haplotypes) }}</td>
-      <td>{{ d.loci|join(', ') }}</td>
-      <td>{{ licbadge(lic) }}</td>
-      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-{{ loop.index }}">Details</button></td>
+      <td data-label="Level">{{ d.population_level or 'unknown' }}</td>
+      <td class="num" data-label="Cohort" data-sort="{{ d.cohort_size if d.cohort_size is not none else -1 }}">{{ fmt(d.cohort_size) }}</td>
+      <td class="num" data-label="Haplotypes" data-sort="{{ d.haplotypes if d.haplotypes is not none else -1 }}">{{ fmt(d.haplotypes) }}</td>
+      <td data-label="Loci">{{ d.loci|join(', ') }}</td>
+      <td data-label="License">{{ licbadge(lic) }}</td>
+      <td data-label="Details"><button class="btn toggle" aria-expanded="false" aria-controls="det-{{ loop.index }}">Details</button></td>
     </tr>
     <tr class="detail" id="det-{{ loop.index }}" hidden><td colspan="7">
       <div class="grid">
@@ -177,7 +354,7 @@
     {% endfor %}
     </tbody>
   </table>
-  <p class="muted" style="padding:0 12px">Showing <span id="count">{{ catalog.datasets|length }}</span> of {{ catalog.datasets|length }} datasets</p>
+  <p class="muted count" role="status" aria-live="polite">Showing <span id="count">{{ catalog.datasets|length }}</span> of {{ catalog.datasets|length }} datasets</p>
   {% else %}<p class="muted" style="padding:20px">No HFX submissions found.</p>{% endif %}
   </div>
 
