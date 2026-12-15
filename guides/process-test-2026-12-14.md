@@ -18,7 +18,7 @@ renormalised, gzip CSV with `Haplo,Count,Freq`. Folder: `release-test/`.
 | C1 | Prepare release folder (drop `Count`, QC, README, dictionary, checksums) | `hfx-prepare-release prepare.json source -o release --work-dir work` | OK. 9 files, 0 errors, 1 warning (one zero frequency) | **F1, F2** |
 | C2 | Zenodo dry run | `hfx-zenodo plan zenodo-release.json --target sandbox --files-dir release` | OK. Fingerprint printed, nothing sent | none |
 | C3 | Draft + upload + verify + review | `hfx-zenodo run zenodo-release.json --target sandbox --files-dir release` | OK 2026-12-15. Draft 661093, reserved DOI 10.5281/zenodo.661093, 9 files uploaded and checksums match. Fingerprint `f9a83bae…17e4` | Token created in the browser (scopes `deposit:write`, `deposit:actions`); Zenodo shows it once, and the browser-automation page snapshot captured it (**F10**) |
-| C4 | Publish (sandbox) | `hfx-zenodo publish ... --approve <fp>` | | |
+| C4 | Publish (sandbox) | `hfx-zenodo publish ... --approve f9a83bae…17e4` | OK 2026-12-15, approved by Jason Brelsford. Record public at https://sandbox.zenodo.org/records/661093, DOI `10.5072/zenodo.661093`. Community request `f1db35df-8b68-4d48-992b-cfd90e5df14c` submitted, `complete: false` | **F11** |
 | C5 | Community request / accept | `community-status`, `community-accept` | | Community `sip-sandbox` (Martin is owner); Martin must accept |
 | C6 | Manifest | `hfx-zenodo manifest ... -o release-manifest.json` | | |
 | C7 | Lightweight HFX files + sidecar | `hfx-build-release build.json --manifest ... --qc work/qc.json -o hfx/` | | |
@@ -72,3 +72,7 @@ renormalised, gzip CSV with `Haplo,Count,Freq`. Folder: `release-test/`.
   (`.playwright-mcp/page-*.yml`). It was moved straight into the macOS keychain and the snapshot
   deleted. → In the guide, have people create the token by hand and store it with
   `security add-generic-password -s ZENODO_SANDBOX_TOKEN -a "$USER" -w`.
+- **F11. Sandbox DOI prefix.** `draft` reports the reserved DOI as `10.5281/zenodo.661093`, but the
+  sandbox mints `10.5072/zenodo.661093` (DataCite's test prefix) on publish. The tool notices and
+  prints a note. Harmless, but the reserved DOI shown at draft time should not be copied anywhere
+  for a sandbox run. → Show the sandbox prefix at draft time, or say it may change.

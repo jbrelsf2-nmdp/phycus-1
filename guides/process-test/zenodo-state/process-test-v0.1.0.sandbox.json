@@ -1,6 +1,10 @@
 {
   "api_base": "https://sandbox.zenodo.org/api",
+  "concept_doi": "10.5072/zenodo.661092",
+  "concept_id": "661092",
   "deposition_id": 661093,
+  "doi": "10.5072/zenodo.661093",
+  "doi_matches_reserved": false,
   "files": {
     "README.md": {
       "md5": "066f0420ef6521c62ad2b989e8b202ea",
@@ -49,7 +53,10 @@
     }
   },
   "metadata_set": true,
+  "published": true,
+  "record_id": 661093,
   "release_id": "process-test-v0.1.0",
+  "request_id": "f1db35df-8b68-4d48-992b-cfd90e5df14c",
   "reserved_doi": "10.5281/zenodo.661093",
   "schema": 1
 }
