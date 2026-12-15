@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ d.population_name or d.population }} ({{ d.population }}) - PHYCUS</title>
+<style>
+  :root { --ink:#1f2933; --muted:#616e7c; --line:#d9dee3; --bg:#f6f7f9; --card:#fff; --accent:#3b4cca; --warn-bg:#fff6e0; --warn-line:#e0b34a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
+  a { color:var(--accent); }
+  .wrap { max-width:1280px; margin:0 auto; padding:0 20px 40px; }
+  header.site { background:#23294d; color:#fff; padding:28px 0 24px; }
+  header.site h1 { margin:0 0 4px; font-size:1.9rem; }
+  header.site p { margin:0; opacity:.9; }
+  header.site nav { margin-top:14px; display:flex; gap:18px; flex-wrap:wrap; }
+  header.site a { color:#cdd5ff; }
+  .crumbs { font-size:.9rem; margin:18px 0 0; }
+  h2 { font-size:1.2rem; margin:28px 0 10px; }
+  .lead { font-size:1.1rem; margin:8px 0 12px; max-width:60rem; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  .card h3 { margin:0 0 6px; font-size:1.05rem; }
+  .card dl { display:grid; grid-template-columns:auto 1fr; gap:3px 12px; margin:10px 0 0; font-size:.88rem; }
+  .card dt { color:var(--muted); } .card dd { margin:0; overflow-wrap:anywhere; }
+  .badge { display:inline-block; border-radius:4px; padding:1px 7px; font-size:.8rem; background:#e8eaf6; color:#2c3a9e; margin-right:4px; }
+  .badge.lic { background:#fdecc8; color:#6b4500; } .badge.none { background:#fbdada; color:#8a1c1c; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:0 0 14px; }
+  .stat { margin:0; } .stat dt { color:var(--muted); font-size:.85rem; } .stat dd { margin:0; font-size:1.4rem; font-variant-numeric:tabular-nums; }
+  .tablewrap { background:var(--card); border:1px solid var(--line); border-radius:8px; overflow-x:auto; margin-top:10px; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th, td { padding:7px 12px; text-align:left; border-bottom:1px solid #eceff2; }
+  th { background:#fafbfc; white-space:nowrap; } td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  figure { margin:0; } figcaption { color:var(--muted); font-size:.85rem; }
+  svg.chart { width:100%; max-width:560px; height:auto; display:block; }
+  svg.chart text { font-size:11px; fill:var(--muted); } svg.chart .axis { stroke:var(--line); }
+  svg.chart polyline { fill:none; stroke:var(--accent); stroke-width:2; } svg.chart circle { fill:var(--accent); }
+  .cite { background:#fff; border:1px solid var(--line); border-radius:4px; padding:8px; font-size:.85rem; }
+  .btn { display:inline-block; border:1px solid var(--accent); color:var(--accent); background:#fff; border-radius:4px; padding:3px 9px; font-size:.82rem; cursor:pointer; text-decoration:none; margin:2px 4px 2px 0; }
+  .btn.primary { background:var(--accent); color:#fff; }
+  .btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .muted { color:var(--muted); } code { font-size:.82rem; overflow-wrap:anywhere; }
+  pre.code { background:#fff; border:1px solid var(--line); border-radius:4px; padding:8px; overflow-x:auto; margin:6px 0; }
+  .use h4 { margin:14px 0 4px; font-size:.95rem; } .use h4:first-child { margin-top:0; }
+  footer { color:var(--muted); font-size:.85rem; text-align:center; margin-top:36px; }
+</style>
+</head>
+<body>
+{%- macro fmt(n) -%}{{ "{:,}".format(n) if n is defined and n is not none else "unknown" }}{%- endmacro -%}
+{%- set lic = d.license.data -%}
+{%- set f = d.downloads.frequency_data -%}
+{%- set qc = d.qc -%}
+<header class="site"><div class="wrap">
+  <h1>PHYCUS</h1>
+  <p>Public Haplotype Frequency Curation Service: a catalog of HFX haplotype frequency datasets.</p>
+  <nav>
+    <a href="../index.html">All datasets</a>
+    <a href="https://github.com/societyforimmunepolymorphism/phycus">Source code</a>
+    <a href="../catalog.json">catalog.json</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../index.html">Datasets</a> / {{ d.population }}</p>
+  <h2 style="margin-top:10px">{{ d.population_name or d.population }}{% if d.population_name %} <span class="muted">({{ d.population }})</span>{% endif %}</h2>
+  <p class="lead">{{ summary }}</p>
+  <p>
+    <span class="badge {{ 'none' if lic.status == 'none' else 'lic' }}">{{ lic.identifier if lic.identifier else "no license declared" }}</span>
+    {% if d.population_level %}<span class="badge">{{ d.population_level }} population</span>{% endif %}
+    {% if d.broad_group and d.population_level == 'detailed' %}<span class="muted">in broad group {{ d.broad_group }}</span>{% endif %}
+    {% if collection %}<span class="muted">Collection: {{ collection.title }}{% if collection.version %} {{ collection.version }}{% endif %}</span>{% endif %}
+  </p>
+
+  <div class="cards">
+    <section class="card" aria-labelledby="qc-h">
+      <h3 id="qc-h">Quality control at a glance</h3>
+      {% if qc %}
+      <dl class="stats">
+        {% if qc.distinct_haplotypes %}<div class="stat"><dt>Distinct haplotypes</dt><dd>{{ fmt(qc.distinct_haplotypes) }}</dd></div>{% endif %}
+        {% if qc.effective_number_of_haplotypes %}<div class="stat"><dt>Effective number of haplotypes</dt><dd>{{ "{:,.0f}".format(qc.effective_number_of_haplotypes) }}</dd></div>{% endif %}
+        {% if qc.frequency_sum %}<div class="stat"><dt>Sum of frequencies</dt><dd>{{ "{:.6f}".format(qc.frequency_sum) }}</dd></div>{% endif %}
+      </dl>
+      {% else %}<p class="muted">No quality control values are recorded for this dataset.</p>{% endif %}
+      {% if chart %}
+      <figure>
+        <svg class="chart" viewBox="0 0 {{ chart.width }} {{ chart.height }}" role="img" aria-labelledby="chart-t chart-d">
+          <title id="chart-t">Cumulative haplotype frequency of the most frequent haplotypes</title>
+          <desc id="chart-d">Share of the total frequency held by the top k haplotypes, for k from {{ fmt(chart.points[0].k) }} to {{ fmt(chart.points[-1].k) }}. {% for p in chart.points %}Top {{ fmt(p.k) }}: {{ "{:.1%}".format(p.value) }}{{ "; " if not loop.last else "." }}{% endfor %}</desc>
+          {% for t in chart.yticks %}
+          <line class="axis" x1="{{ chart.left }}" x2="{{ chart.right }}" y1="{{ t.y }}" y2="{{ t.y }}"/>
+          <text x="{{ chart.left - 6 }}" y="{{ t.y + 4 }}" text-anchor="end">{{ t.label }}</text>
+          {% endfor %}
+          <polyline points="{{ chart.path }}"/>
+          {% for p in chart.points %}
+          <circle cx="{{ p.x }}" cy="{{ p.y }}" r="3.5"/>
+          <text x="{{ p.x }}" y="{{ chart.bottom + 16 }}" text-anchor="middle">{{ fmt(p.k) }}</text>
+          {% endfor %}
+          <text x="{{ (chart.left + chart.right) / 2 }}" y="{{ chart.height - 4 }}" text-anchor="middle">Top k haplotypes (log scale)</text>
+        </svg>
+        <figcaption>Share of the total frequency held by the k most frequent haplotypes.</figcaption>
+      </figure>
+      <div class="tablewrap">
+        <table>
+          <caption class="muted" style="text-align:left;padding:6px 12px">Table version of the chart</caption>
+          <thead><tr><th scope="col" class="num">Top k haplotypes</th><th scope="col" class="num">Cumulative frequency</th></tr></thead>
+          <tbody>{% for p in chart.points %}<tr><td class="num">{{ fmt(p.k) }}</td><td class="num">{{ "{:.2%}".format(p.value) }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+      {% else %}<p class="muted">No cumulative frequency values are recorded, so no chart is shown.</p>{% endif %}
+    </section>
+
+    <section class="card" aria-labelledby="desc-h">
+      <h3 id="desc-h">Description</h3>
+      <dl>
+        <dt>Method</dt><dd>{{ d.method or 'unknown' }}</dd>
+        <dt>Nomenclature</dt><dd>{{ d.nomenclature or 'unknown' }}</dd>
+        <dt>Species</dt><dd>{{ d.species or 'unknown' }}</dd>
+        <dt>Data source</dt><dd>{{ d.data_source or 'unknown' }}</dd>
+        <dt>Trimmed</dt><dd>{{ 'unknown' if d.trimmed is none else ('yes' if d.trimmed else 'no') }}</dd>
+        <dt>Loci</dt><dd>{{ d.loci|join(', ') or 'unknown' }}</dd>
+        <dt>Cohort</dt><dd>{{ fmt(d.cohort_size) }}</dd>
+        <dt>Haplotypes</dt><dd>{{ fmt(d.haplotypes) }}</dd>
+        <dt>HFX schema</dt><dd>{{ d.schema_version or 'unknown' }}</dd>
+        <dt>hfxID</dt><dd>{{ d.identifiers.hfx_id or 'none' }}</dd>
+        <dt>Data DOI</dt><dd>{% if d.identifiers.data_doi %}<a href="https://doi.org/{{ d.identifiers.data_doi }}">{{ d.identifiers.data_doi }}</a>{% else %}none{% endif %}</dd>
+      </dl>
+    </section>
+
+    <section class="card use" aria-labelledby="use-h">
+      <h3 id="use-h">Cite, download, license, use</h3>
+
+      <h4>Cite</h4>
+      {% if d.citation %}
+      <div class="cite" id="cite">{{ d.citation }}</div>
+      <button class="btn copy" data-target="cite">Copy citation</button>
+      {% else %}<p class="muted">No data DOI is recorded for this submission, so no data citation is available.</p>{% endif %}
+      {% if d.identifiers.publication_doi %}<p>Paper: <a href="https://doi.org/{{ d.identifiers.publication_doi }}">doi:{{ d.identifiers.publication_doi }}</a>{% if d.producer and d.producer.publication_year %} ({{ d.producer.publication_year }}){% endif %}</p>{% endif %}
+
+      <h4>Download</h4>
+      {% if f.url %}<a class="btn primary" href="{{ f.url }}">Frequency data{% if f.bytes is not none %} ({{ f.bytes|filesize }}){% endif %}</a>{% endif %}
+      <a class="btn" href="../{{ d.downloads.hfx_url }}">HFX file</a>
+      {% if d.downloads.zenodo_record %}<a class="btn" href="{{ d.downloads.zenodo_record }}">Zenodo record</a>{% endif %}
+      {% if not f.url %}<p class="muted">No public frequency data URL is recorded.</p>{% endif %}
+      {% if f.sha256 %}<p class="muted">SHA-256 of the frequency data: <code>{{ f.sha256 }}</code></p>{% endif %}
+
+      <h4>License</h4>
+      <p><span class="badge {{ 'none' if lic.status == 'none' else 'lic' }}">{{ lic.identifier if lic.identifier else "no license declared" }}</span>
+        {% if lic.url %}<a href="{{ lic.url }}">license text</a>{% endif %}</p>
+      <p>
+      {%- if lic.identifier == 'CC-BY-NC-ND-4.0' %} You may use the data for non-commercial purposes with attribution, and you may not share modified versions.
+      {%- elif lic.status == 'none' %} No license is declared in the HFX file. Ask the rights holder before reuse.
+      {%- elif lic.restrictions %} Used under {{ lic.identifier }}, with these restrictions: {{ lic.restrictions|join('; ') }}. Read the license text before reuse.
+      {%- else %} Used under {{ lic.identifier }}. Read the license text for the exact terms.{% endif %}
+        {% if d.license.attribution %}Attribution: {{ d.license.attribution }}.{% endif %}</p>
+
+      <h4>Use in code</h4>
+      {% set need = ['A', 'C', 'B', 'DRB1', 'DQB1', 'DPB1'] %}
+      {% if need|select('in', d.loci)|list|length == need|length %}
+      <p class="muted" style="margin:0">Reduce this file to six loci with hfx-tools:</p>
+      <pre class="code"><code id="cmd">hfx-reduce-loci {{ d.hfx_file }} --loci A C B DRB1 DQB1 DPB1 -o six-locus.hfx</code></pre>
+      <button class="btn copy" data-target="cmd">Copy command</button>
+      {% else %}<p class="muted">This dataset does not list all of A, C, B, DRB1, DQB1 and DPB1, so the six-locus reduction does not apply.</p>{% endif %}
+    </section>
+  </div>
+
+  <footer>Generated {{ now }} from the HFX files and catalog sidecars in <a href="https://github.com/societyforimmunepolymorphism/phycus">phycus</a>. <a href="../index.html">Back to all datasets</a>.</footer>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.target).textContent.trim();
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; });
+  });
+});
+</script>
+</body>
+</html>
