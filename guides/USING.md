@@ -68,43 +68,47 @@ hfx-fetch <frequencyLocation URL> --sha256 <sha256> --cache-dir cache
 
 ## 4. Make a file with fewer loci
 
-`hfx-reduce-loci` sums frequencies over the loci you leave out.
-
-Known issue: it does not yet work on HFX files whose data is on Zenodo ("Transforming a
-remote-data HFX is not supported"). Until that is fixed, first build a local HFX that contains
-the data:
-
-```bash
-mkdir local
-gunzip -c cache/*/ALANAM.freqs.gz > local/ALANAM.csv
-unzip -p hfx/<name>.hfx metadata.json \
-  | python3 -c 'import sys,json; d=json.load(sys.stdin); d["metadata"].pop("frequencyLocation",None); json.dump(d,open("local/metadata.json","w"),indent=1)'
-hfx-build local -n ALANAM.bundled
-```
-
-`local/` must hold exactly one `.json` and one `.csv` file, at the top level.
-
-Then reduce:
+`hfx-reduce-loci` sums frequencies over the loci you leave out. It works directly on the HFX file
+from PHYCUS: it downloads the data from Zenodo (or reuses `cache/`), checks it against the
+checksums in the HFX file, and writes a new, self-contained HFX file with the reduced data inside.
+This needs hfx-tools from `main` at or after commit `0f03bcc` (2026-12-15).
 
 ```bash
-hfx-reduce-loci local/ALANAM.bundled.hfx --loci A -o out/ALANAM.A.hfx
-hfx-reduce-loci local/ALANAM.bundled.hfx --loci A C B DRB1 DQB1 DPB1 -o out/ALANAM.6loc.hfx
+hfx-reduce-loci hfx/<name>.hfx --loci A -o out/ALANAM.A.hfx --cache-dir cache
+hfx-reduce-loci hfx/<name>.hfx --loci A C B DRB1 DQB1 DPB1 -o out/ALANAM.6loc.hfx --cache-dir cache
 ```
 
-Tested result for ALANAM: 73 haplotypes for `A`, 18,166 for the six loci. Both files sum to the
-same total as the source file.
+Expected output includes:
+
+```text
+Source data: https://zenodo.org/api/records/25205224/files/ALANAM.freqs.gz/content (checksum verified)
+Reduced [...] -> ['A']: 25208 -> 73 haplotypes (storage=csv, freq conservation error 1.04e-14)
+```
+
+Tested results: ALANAM gives 73 haplotypes for `A` and 18,166 for the six loci. CAU, the largest
+population (5,335,943 haplotypes), reduces to 4,360,418 six-locus haplotypes in about 75 seconds
+and needs about 1.2 GB of memory. Totals are conserved, and frequencies are not renormalised.
+
+Loci you can select are those in the file's `outputResolution`. DRB3, DRB4 and DRB5 share one
+position in the NMDP data and cannot yet be selected on their own.
 
 The output `.hfx` is a ZIP. The frequencies are the `.csv` inside it:
 
 ```bash
-unzip -p out/ALANAM.A.hfx ALANAM.csv | head
+unzip -p out/ALANAM.A.hfx ALANAM.freqs.csv | head
 ```
+
+The reduced file keeps the source's `hfxID` and records the source URL and checksum in
+`hfeMethod.parameters` (`derivation.*`).
 
 ## 5. License
 
 Check the license before you use or share the data. It is in the HFX file
 (`hfx-inspect`) and on the Zenodo record. The NMDP US release is CC BY-NC-ND 4.0: you may use it
 for non-commercial purposes with attribution, and you may not distribute modified versions.
+A file you make with `hfx-reduce-loci` is a modified version: use it yourself, and point others
+to the Zenodo record and this guide so they can make their own. `hfx-reduce-loci` prints a
+`license warning` for NoDerivatives sources as a reminder.
 
 ## Troubleshooting
 

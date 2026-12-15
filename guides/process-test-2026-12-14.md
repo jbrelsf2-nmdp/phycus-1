@@ -31,7 +31,7 @@ renormalised, gzip CSV with `Haplo,Count,Freq`. Folder: `release-test/`.
 | # | Step | Command | Result | Finding |
 |---|---|---|---|---|
 | U1 | Verify one HFX file against Zenodo | `hfx-verify-release hfx/ --sidecar sidecar.json --deep` | ALANAM OK (size, SHA-256, MD5, record count). Other 25 reported FAIL "listed in the sidecar but not found" | **F3, F4** |
-| U2 | Make a 1-locus and a 6-locus file | `hfx-reduce-loci <published.hfx> --loci A -o ...` | **Fails**: "Transforming a remote-data HFX is not supported" | **F5** |
+| U2 | Make a 1-locus and a 6-locus file | `hfx-reduce-loci <published.hfx> --loci A -o ...` | Failed before #28 ("Transforming a remote-data HFX is not supported"). **Works on `main` @ `0f03bcc`**: checksum verified, output identical to U2b | **F5** |
 | U2b | Workaround: rebuild a bundled HFX locally, then reduce | gunzip data + `metadata.json` (frequencyLocation removed) at folder top level → `hfx-build local -n X` → `hfx-reduce-loci` | OK. A: 73 rows; A-C-B-DRB1-DQB1-DPB1: 18,166 rows; both sum 1.0000000174 (same as source) | **F7** |
 
 ## Findings
@@ -54,8 +54,8 @@ renormalised, gzip CSV with `Haplo,Count,Freq`. Folder: `release-test/`.
   `hfx-reduce-loci` would make 1-locus and 6-locus files; it refuses remote-data HFX, which is what
   PHYCUS publishes. → Let `hfx-reduce-loci` stream remote data (it already has a verified fetch and
   cache), or document the workaround.
-  **Fix proposed:** societyforimmunepolymorphism/hfx-tools#28 (draft, branch
-  `jbrelsf2-nmdp:fix/reduce-loci-remote-data`). Reduces the published file directly, verifies the
+  **Fixed:** societyforimmunepolymorphism/hfx-tools#28, merged by Martin Maiers 2026-12-15 as
+  `0f03bcc` (no review comments; CI green). Re-tested on `main`: ALANAM output unchanged. Reduces the published file directly, verifies the
   checksum, streams the input. ALANAM output byte-identical to the workaround; CAU 5.3M rows in 73 s.
 - **F8. `hfxID` is copied unchanged into reduced files.** A 6-locus derivative carries the 9-locus
   identifier. Raised in #28.
