@@ -47,7 +47,8 @@ jobs:
           if [ -n "$REQUESTED" ]; then
             names=$(printf '%s\n' $REQUESTED)
           else
-            names=$(gh api "repos/$GITHUB_REPOSITORY/branches?per_page=100" --paginate --jq '.[].name')
+            # gh-pages holds only the built design preview, not source code.
+            names=$(gh api "repos/$GITHUB_REPOSITORY/branches?per_page=100" --paginate --jq '.[].name' | grep -vx 'gh-pages')
           fi
           json=$(printf '%s\n' "$names" | sed '/^$/d' | jq -R . | jq -cs .)
           echo "Branches: $json"
