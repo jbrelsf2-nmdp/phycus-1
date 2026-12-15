@@ -114,7 +114,7 @@
     {% set lic = d.license.data %}
     <tr class="row" data-collection="{{ d.collection }}" data-level="{{ d.population_level or '' }}" data-license="{{ lic.identifier or 'none' }}"
         data-text="{{ [d.population, d.population_name, d.broad_group, d.hfx_file, d.loci|join(' '), d.identifiers.data_doi, d.identifiers.publication_doi, d.method, d.data_source]|select|join(' ')|lower }}">
-      <td><strong>{{ d.population }}</strong>{% if d.population_name %}<br><span class="muted">{{ d.population_name }}</span>{% endif %}
+      <td><strong><a href="datasets/{{ d.slug }}.html">{{ d.population }}</a></strong>{% if d.population_name %}<br><span class="muted">{{ d.population_name }}</span>{% endif %}
         {% if d.broad_group and d.population_level == 'detailed' %}<br><span class="muted">in {{ d.broad_group }}</span>{% endif %}</td>
       <td>{{ d.population_level or 'unknown' }}</td>
       <td class="num" data-sort="{{ d.cohort_size if d.cohort_size is not none else -1 }}">{{ fmt(d.cohort_size) }}</td>
