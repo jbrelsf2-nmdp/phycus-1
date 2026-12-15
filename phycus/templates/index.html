@@ -3,48 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PHYCUS - HFX catalog</title>
+<title>PHYCUS - HFX catalog (Ink &amp; Leaf design)</title>
 <style>
-  :root { --ink:#1f2933; --muted:#616e7c; --line:#d9dee3; --bg:#f6f7f9; --card:#fff; --accent:#3b4cca; --warn-bg:#fff6e0; --warn-line:#e0b34a; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
-  a { color:var(--accent); }
-  .wrap { max-width:1280px; margin:0 auto; padding:0 20px 40px; }
-  header.site { background:#23294d; color:#fff; padding:28px 0 24px; }
-  header.site h1 { margin:0 0 4px; font-size:1.9rem; }
-  header.site p { margin:0; opacity:.9; }
-  header.site nav { margin-top:14px; display:flex; gap:18px; flex-wrap:wrap; }
-  header.site a { color:#cdd5ff; }
-  .notice { background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:6px; padding:10px 14px; margin:20px 0; font-size:.92rem; }
-  h2 { font-size:1.2rem; margin:28px 0 10px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
-  .card h3 { margin:0 0 6px; font-size:1.05rem; }
-  .card dl { display:grid; grid-template-columns:auto 1fr; gap:3px 12px; margin:10px 0 0; font-size:.88rem; }
-  .card dt { color:var(--muted); } .card dd { margin:0; overflow-wrap:anywhere; }
-  .badge { display:inline-block; border-radius:4px; padding:1px 7px; font-size:.8rem; background:#e8eaf6; color:#2c3a9e; margin-right:4px; }
-  .badge.lic { background:#fdecc8; color:#6b4500; } .badge.none { background:#fbdada; color:#8a1c1c; }
-  .controls { display:flex; flex-wrap:wrap; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:12px; }
-  .controls label { display:flex; flex-direction:column; font-size:.8rem; color:var(--muted); gap:3px; }
-  .controls input, .controls select { padding:6px 8px; border:1px solid var(--line); border-radius:4px; font-size:.9rem; min-width:170px; }
-  .tablewrap { background:var(--card); border:1px solid var(--line); border-radius:8px; overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; font-size:.9rem; }
-  th, td { padding:9px 12px; text-align:left; border-bottom:1px solid #eceff2; vertical-align:top; }
-  th { background:#fafbfc; white-space:nowrap; }
-  th button { all:unset; cursor:pointer; font-weight:600; }
-  th button:focus-visible { outline:2px solid var(--accent); }
+  /* PHYCUS design: Ink & Leaf. Accessibility-first: near-black ink on white, one ficus green accent.
+     Every text/background pair is >= 7:1 (WCAG AAA); non-text boundaries are >= 3:1.
+     Ratios are documented in design/DESIGN-high-contrast-ink.md. */
+  :root {
+    --bg:#ffffff;        /* page, cards                      */
+    --tint:#f3f6f2;      /* table header, detail rows, bars   */
+    --hover:#e9f0e8;     /* row hover                         */
+    --ink:#111812;       /* body text            18.05:1      */
+    --muted:#3d4a40;     /* secondary text        9.33:1      */
+    --green:#0b5a2b;     /* links, accent, buttons 8.36:1     */
+    --green-ink:#ffffff; /* text on green          8.36:1     */
+    --line:#cdd6cf;      /* decorative hairlines              */
+    --edge:#5b685e;      /* control borders        5.86:1     */
+    --badge:#e4eee3;     /* badge fill (ink 15.16:1)          */
+    --none-bg:#fbe8e6; --none-ink:#6b0f0f; /* 10.46:1         */
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; scroll-padding-top:16px; }
+  body { margin:0; font-family:var(--sans); font-size:1.0625rem; line-height:1.6; background:var(--bg); color:var(--ink); }
+  a { color:var(--green); text-decoration:underline; text-decoration-thickness:.08em; text-underline-offset:.18em; }
+  a:hover { text-decoration-thickness:.16em; }
+  :focus { outline:none; }
+  :focus-visible { outline:3px solid var(--green); outline-offset:3px; box-shadow:0 0 0 3px #fff; border-radius:3px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .skip { position:absolute; left:12px; top:-60px; background:var(--green); color:var(--green-ink); padding:10px 16px; border-radius:4px; z-index:10; font-weight:600; }
+  .skip:focus { top:12px; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 24px 56px; }
+
+  header.site { border-top:6px solid var(--green); border-bottom:1px solid var(--line); background:var(--bg); padding:30px 0 0; }
+  header.site .wrap { padding-bottom:0; }
+  header.site .brand { display:flex; align-items:center; gap:18px; }
+  header.site .emblem { width:60px; height:60px; flex:none; color:var(--green); }
+  header.site h1 { margin:0; font-family:var(--serif); font-size:2.6rem; line-height:1.1; font-weight:700; letter-spacing:.01em; }
+  header.site p.tag { margin:6px 0 0; max-width:46ch; color:var(--muted); font-size:1.05rem; }
+  header.site nav { margin:22px 0 0; display:flex; gap:10px 28px; flex-wrap:wrap; font-weight:600; }
+  header.site nav a { padding:6px 0; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); margin:22px 0 0; padding:0; border-top:1px solid var(--line); }
+  .stats div { padding:16px 12px 18px 0; display:flex; flex-direction:column; }
+  .stats div + div { padding-left:20px; border-left:1px solid var(--line); }
+  .stats b { font-family:var(--serif); font-size:2rem; line-height:1.15; font-weight:700; font-variant-numeric:tabular-nums; color:var(--ink); }
+  .stats span { font-size:.9rem; font-weight:600; color:var(--muted); letter-spacing:.03em; }
+
+  h2 { font-family:var(--serif); font-size:1.65rem; line-height:1.25; margin:48px 0 16px; padding-bottom:10px; border-bottom:2px solid var(--green); }
+  h3 { font-family:var(--serif); font-size:1.25rem; line-height:1.3; }
+  .notice { background:var(--tint); border-left:6px solid var(--green); padding:14px 18px; margin:28px 0 0; max-width:75ch; }
+
+  .intro { margin:36px 0 0; }
+  .intro .mission { font-family:var(--serif); font-size:1.4rem; line-height:1.6; max-width:62ch; margin:0 0 28px; }
+  .paths { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:20px; }
+  .paths article { border:1px solid var(--line); border-top:4px solid var(--green); border-radius:4px; padding:22px 22px 20px; display:flex; flex-direction:column; background:var(--bg); }
+  .paths h2 { font-size:1.25rem; margin:0 0 10px; padding:0; border:0; }
+  .paths p { margin:0 0 18px; flex:1; }
+  .paths .steps { margin:0 0 18px; padding-left:1.3em; flex:1; }
+  .paths .steps li { margin:4px 0; }
+  .paths .btn { align-self:flex-start; }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:20px; }
+  .card { background:var(--bg); border:1px solid var(--line); border-left:6px solid var(--green); border-radius:4px; padding:22px; }
+  .card h3 { margin:0 0 12px; font-size:1.3rem; }
+  .card h3 .muted { font-family:var(--sans); font-size:1rem; font-weight:400; }
+  .card dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; margin:16px 0 0; }
+  .card dt { color:var(--muted); font-weight:600; } .card dd { margin:0; overflow-wrap:anywhere; }
+  .card p { margin:16px 0 0; }
+  .badge { display:inline-block; border:1px solid var(--edge); border-radius:4px; padding:1px 8px; font-size:.9rem; font-weight:600; background:var(--badge); color:var(--ink); margin:0 6px 4px 0; line-height:1.5; }
+  .badge.lic { background:var(--bg); }
+  .badge.none { background:var(--none-bg); color:var(--none-ink); border-color:var(--none-ink); }
+
+  .controls { display:flex; flex-wrap:wrap; gap:16px; background:var(--tint); border:1px solid var(--line); border-radius:4px; padding:18px; margin-bottom:16px; }
+  .controls label { display:flex; flex-direction:column; flex:1 1 200px; font-size:.95rem; font-weight:600; color:var(--ink); gap:6px; }
+  .controls input, .controls select { padding:10px 12px; border:2px solid var(--edge); border-radius:4px; font:inherit; font-weight:400; min-height:46px; width:100%; background:var(--bg); color:var(--ink); }
+  .controls input:focus-visible, .controls select:focus-visible { outline-offset:2px; }
+  .tablewrap { border:1px solid var(--line); border-radius:4px; overflow-x:auto; background:var(--bg); }
+  table { width:100%; border-collapse:collapse; font-size:1rem; }
+  th, td { padding:14px 16px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--tint); border-bottom:2px solid var(--ink); white-space:nowrap; font-weight:700; }
+  th button { all:unset; cursor:pointer; font-weight:700; padding:4px 2px; }
+  th button::after { content:" \2195"; color:var(--muted); font-weight:400; }
+  th[aria-sort="ascending"] button::after { content:" \25B2"; color:var(--green); }
+  th[aria-sort="descending"] button::after { content:" \25BC"; color:var(--green); }
+  th button:focus-visible { outline:3px solid var(--green); outline-offset:3px; }
+  tbody tr.row:hover td { background:var(--hover); }
   td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  th.numh { text-align:right; }
+  td strong { font-weight:700; }
   tr.hidden, tr.detail[hidden] { display:none; }
-  tr.detail td { background:#fafbfc; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
-  .grid h4 { margin:0 0 6px; font-size:.95rem; }
-  .grid dl { display:grid; grid-template-columns:auto 1fr; gap:3px 10px; margin:0; font-size:.85rem; }
-  .grid dt { color:var(--muted); } .grid dd { margin:0; overflow-wrap:anywhere; }
-  .cite { background:#fff; border:1px solid var(--line); border-radius:4px; padding:8px; font-size:.85rem; }
-  .btn { display:inline-block; border:1px solid var(--accent); color:var(--accent); background:#fff; border-radius:4px; padding:3px 9px; font-size:.82rem; cursor:pointer; text-decoration:none; margin:2px 4px 2px 0; }
-  .btn.primary { background:var(--accent); color:#fff; }
-  .muted { color:var(--muted); } code { font-size:.82rem; }
-  footer { color:var(--muted); font-size:.85rem; text-align:center; margin-top:36px; }
+  tr.detail td { background:var(--tint); padding:24px 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:28px; }
+  .grid h4 { margin:0 0 10px; font-family:var(--serif); font-size:1.1rem; border-bottom:1px solid var(--edge); padding-bottom:6px; }
+  .grid dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 14px; margin:0; font-size:.98rem; }
+  .grid dt { color:var(--muted); font-weight:600; } .grid dd { margin:0; overflow-wrap:anywhere; }
+  .cite { background:var(--bg); border:1px solid var(--edge); border-radius:4px; padding:12px; margin-bottom:10px; }
+  .btn { display:inline-block; border:2px solid var(--green); color:var(--green); background:var(--bg); border-radius:4px; padding:7px 16px; min-height:40px; font:inherit; font-size:.95rem; font-weight:600; cursor:pointer; text-decoration:none; margin:4px 8px 4px 0; line-height:1.4; }
+  .btn:hover { background:var(--hover); }
+  .btn.primary { background:var(--green); color:var(--green-ink); }
+  .btn.primary:hover { background:#07421f; }
+  .muted { color:var(--muted); } code { font-size:.9rem; overflow-wrap:anywhere; word-break:break-all; }
+  .count { padding:12px 16px; margin:0; }
+  footer { color:var(--muted); text-align:center; margin-top:56px; padding-top:22px; border-top:1px solid var(--line); font-size:.95rem; }
+
+  @media (max-width:760px) {
+    .stats { grid-template-columns:repeat(2,1fr); }
+    .stats div:nth-child(3) { padding-left:0; border-left:0; }
+    .stats div:nth-child(n+3) { border-top:1px solid var(--line); }
+  }
+  @media (max-width:520px) {
+    body { font-size:1rem; }
+    .wrap { padding:0 16px 40px; }
+    header.site h1 { font-size:2.1rem; }
+    header.site .emblem { width:46px; height:46px; }
+    h2 { font-size:1.4rem; margin-top:36px; }
+    .intro .mission { font-size:1.2rem; }
+    .card { padding:18px; }
+    .card dl, .grid dl { grid-template-columns:1fr; gap:0; }
+    .card dd, .grid dd { margin-bottom:10px; }
+    .stats b { font-size:1.6rem; }
+    th, td { padding:12px; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; transition:none !important; } }
+  @media print {
+    body { font-size:11pt; color:#000; }
+    .skip, .controls, .btn, .toggle, .copy, .show-collection, header.site nav { display:none !important; }
+    header.site { border-top-width:4px; }
+    .tablewrap { overflow:visible; border:0; }
+    tr.detail[hidden] { display:none; }
+    tr, .card, .paths article { break-inside:avoid; }
+    a { color:#000; }
+    main a[href^="http"]::after { content:" (" attr(href) ")"; font-size:.85em; overflow-wrap:anywhere; }
+    th button::after { content:"" !important; }
+  }
 </style>
 </head>
 <body>
@@ -52,18 +143,60 @@
 {%- macro licbadge(l) -%}
   <span class="badge {{ 'none' if l.status == 'none' else 'lic' }}">{{ l.identifier if l.identifier else "no license declared" }}</span>
 {%- endmacro -%}
+<a class="skip" href="#main">Skip to the catalog</a>
 <header class="site"><div class="wrap">
-  <h1>PHYCUS</h1>
-  <p>Public Haplotype Frequency Curation Service: a catalog of HFX haplotype frequency datasets.</p>
-  <nav>
+  <div class="brand">
+    <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path d="M32 4C17 14 10 28 12 42c2 10 10 17 20 18 10-1 18-8 20-18 2-14-5-28-20-38z" fill="currentColor"/>
+      <path d="M32 10v50M32 22l-10 6M32 22l10 6M32 33l-13 7M32 33l13 7M32 44l-11 6M32 44l11 6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>PHYCUS</h1>
+      <p class="tag">Public Haplotype Frequency Curation Service: a catalog of HFX haplotype frequency datasets.</p>
+    </div>
+  </div>
+  <nav aria-label="Project links">
     {% for url in catalog.communities %}<a href="{{ url }}">SIP community on Zenodo</a>{% endfor %}
     <a href="https://github.com/societyforimmunepolymorphism/phycus">Source code</a>
     <a href="catalog.json">catalog.json</a>
   </nav>
+  <div class="stats" role="list" aria-label="Catalog totals">
+    <div role="listitem"><b>{{ catalog.statistics.datasets }}</b><span>datasets</span></div>
+    <div role="listitem"><b>{{ catalog.statistics.collections }}</b><span>collections</span></div>
+    <div role="listitem"><b>{{ fmt(catalog.collections|map(attribute='detailed_cohort_total')|select|sum) }}</b><span>individuals</span></div>
+    <div role="listitem"><b>{{ fmt(catalog.datasets|map(attribute='haplotypes')|select|sum) }}</b><span>haplotypes</span></div>
+  </div>
 </div></header>
 
-<main class="wrap">
-  <div class="notice">{{ catalog.license_notice }}</div>
+<main class="wrap" id="main">
+  <section class="intro" aria-labelledby="mission">
+    <p class="mission" id="mission">An open, community-run catalog of immunogenetic haplotype frequencies.
+    Every dataset is described in the <a href="https://github.com/societyforimmunepolymorphism/hfx">HFX standard</a>,
+    archived on Zenodo with a DOI, and reviewed by curators of the Society for Immune Polymorphism.</p>
+    <div class="paths">
+      <article>
+        <h2>For researchers</h2>
+        <p>Find frequency datasets by population, loci and license. Download complete, untrimmed
+        frequencies, check them against published checksums, and cite them by DOI.</p>
+        <a class="btn primary" href="#datasets">Browse datasets</a>
+        <a class="btn" href="https://github.com/societyforimmunepolymorphism/hfx-tools#readme">Tools and guide</a>
+      </article>
+      <article>
+        <h2>For contributors</h2>
+        <ol class="steps"><li>Package your frequencies as HFX</li><li>Archive them on Zenodo</li>
+        <li>Submit a small HFX file to PHYCUS</li><li>A curator reviews and publishes</li></ol>
+        <a class="btn primary" href="https://github.com/societyforimmunepolymorphism/hfx-tools/blob/main/docs/zenodo-publishing.md">How to contribute</a>
+      </article>
+      <article>
+        <h2>For funders and partners</h2>
+        <p>Shared, versioned and citable frequency data supports transplant donor matching and
+        population genetics. PHYCUS is governed by a neutral scientific society, and its code is
+        open, so any region or registry can run its own instance.</p>
+        <a class="btn primary" href="https://github.com/societyforimmunepolymorphism">About the project</a>
+      </article>
+    </div>
+  </section>
+  <div class="notice" role="note">{{ catalog.license_notice }}</div>
 
   <h2>Collections</h2>
   <div class="cards">
@@ -89,25 +222,26 @@
 
   <h2 id="datasets">Datasets</h2>
   <div class="controls">
-    <label>Search<input type="search" id="q" placeholder="population, locus, DOI, file"></label>
-    <label>Collection<select id="fCollection"><option value="">All</option>
+    <label for="q">Search<input type="search" id="q" placeholder="population, locus, DOI, file"></label>
+    <label for="fCollection">Collection<select id="fCollection"><option value="">All</option>
       {% for c in catalog.collections %}<option value="{{ c.id }}">{{ c.title }}</option>{% endfor %}</select></label>
-    <label>Level<select id="fLevel"><option value="">All</option><option value="detailed">Detailed</option><option value="broad">Broad group</option></select></label>
-    <label>License<select id="fLicense"><option value="">All</option>
+    <label for="fLevel">Level<select id="fLevel"><option value="">All</option><option value="detailed">Detailed</option><option value="broad">Broad group</option></select></label>
+    <label for="fLicense">License<select id="fLicense"><option value="">All</option>
       {% for l in catalog.statistics.datasets_by_license %}<option value="{{ l }}">{{ l if l != 'none' else 'no license declared' }}</option>{% endfor %}</select></label>
   </div>
 
-  <div class="tablewrap">
+  <div class="tablewrap" role="region" aria-label="Datasets table" tabindex="0">
   {% if catalog.datasets %}
   <table id="tbl">
+    <caption class="sr">HFX haplotype frequency datasets. Use the column buttons to sort.</caption>
     <thead><tr>
-      <th><button data-col="0">Population</button></th>
-      <th><button data-col="1">Level</button></th>
-      <th><button data-col="2">Cohort</button></th>
-      <th><button data-col="3">Haplotypes</button></th>
-      <th><button data-col="4">Loci</button></th>
-      <th><button data-col="5">License</button></th>
-      <th>Details</th>
+      <th scope="col" aria-sort="none"><button type="button" data-col="0">Population</button></th>
+      <th scope="col" aria-sort="none"><button type="button" data-col="1">Level</button></th>
+      <th scope="col" class="numh" aria-sort="none"><button type="button" data-col="2">Cohort</button></th>
+      <th scope="col" class="numh" aria-sort="none"><button type="button" data-col="3">Haplotypes</button></th>
+      <th scope="col" aria-sort="none"><button type="button" data-col="4">Loci</button></th>
+      <th scope="col" aria-sort="none"><button type="button" data-col="5">License</button></th>
+      <th scope="col">Details</th>
     </tr></thead>
     <tbody>
     {% for d in catalog.datasets %}
@@ -121,7 +255,7 @@
       <td class="num" data-sort="{{ d.haplotypes if d.haplotypes is not none else -1 }}">{{ fmt(d.haplotypes) }}</td>
       <td>{{ d.loci|join(', ') }}</td>
       <td>{{ licbadge(lic) }}</td>
-      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-{{ loop.index }}">Details</button></td>
+      <td><button type="button" class="btn toggle" aria-expanded="false" aria-controls="det-{{ loop.index }}" aria-label="Details for {{ d.population }}">Details</button></td>
     </tr>
     <tr class="detail" id="det-{{ loop.index }}" hidden><td colspan="7">
       <div class="grid">
@@ -145,7 +279,7 @@
           <h4>Cite</h4>
           {% if d.citation %}
           <div class="cite" id="cite-{{ loop.index }}">{{ d.citation }}</div>
-          <button class="btn copy" data-target="cite-{{ loop.index }}">Copy citation</button>
+          <button type="button" class="btn copy" data-target="cite-{{ loop.index }}">Copy citation</button>
           {% else %}<p class="muted">No data DOI is recorded for this submission, so no data citation is available.</p>{% endif %}
           {% if d.identifiers.publication_doi %}<p>Paper: <a href="https://doi.org/{{ d.identifiers.publication_doi }}">doi:{{ d.identifiers.publication_doi }}</a>{% if d.producer and d.producer.publication_year %} ({{ d.producer.publication_year }}){% endif %}</p>{% endif %}
         </div>
@@ -177,8 +311,8 @@
     {% endfor %}
     </tbody>
   </table>
-  <p class="muted" style="padding:0 12px">Showing <span id="count">{{ catalog.datasets|length }}</span> of {{ catalog.datasets|length }} datasets</p>
-  {% else %}<p class="muted" style="padding:20px">No HFX submissions found.</p>{% endif %}
+  <p class="muted count" aria-live="polite">Showing <span id="count">{{ catalog.datasets|length }}</span> of {{ catalog.datasets|length }} datasets</p>
+  {% else %}<p class="muted count">No HFX submissions found.</p>{% endif %}
   </div>
 
   <footer>Generated {{ now }} from the HFX files and catalog sidecars in <a href="https://github.com/societyforimmunepolymorphism/phycus">phycus</a>. Machine-readable: <a href="catalog.json">catalog.json</a>.</footer>
@@ -219,6 +353,8 @@
   document.querySelectorAll('th button').forEach(function (b) {
     b.addEventListener('click', function () {
       var i = +b.dataset.col, dir = asc[i] = !asc[i], body = document.querySelector('#tbl tbody');
+      document.querySelectorAll('th[aria-sort]').forEach(function (h) { h.setAttribute('aria-sort', 'none'); });
+      b.parentNode.setAttribute('aria-sort', dir ? 'ascending' : 'descending');
       function key(r) { var c = r.children[i]; return c.dataset.sort !== undefined ? +c.dataset.sort : c.textContent.trim().toLowerCase(); }
       rows.slice().sort(function (a, c) {
         var x = key(a), y = key(c); return (x < y ? -1 : x > y ? 1 : 0) * (dir ? 1 : -1);
