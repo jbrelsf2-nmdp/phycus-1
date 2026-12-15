@@ -15,7 +15,7 @@ ORIGINAL = "original"
 
 # Order shown in the picker. Key -> label.
 DESIGNS: dict[str, str] = {
-    ORIGINAL: "Current (original)",
+    ORIGINAL: "SIP style (current main, #26)",
     "banyan": "Banyan",
     "ripe-fig": "Ripe Fig",
     "canopy": "Canopy",
