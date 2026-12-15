@@ -1,0 +1,55 @@
+{
+  "api_base": "https://sandbox.zenodo.org/api",
+  "deposition_id": 661093,
+  "files": {
+    "README.md": {
+      "md5": "066f0420ef6521c62ad2b989e8b202ea",
+      "sha256": "649bf38e29bc9ee1a8c43bbda783f545474cbb7f6cddcb54263c9d1f2e85af0f",
+      "size": 1902
+    },
+    "SHA256SUMS": {
+      "md5": "0bee56a8c62a0c98001db5ebba94e818",
+      "sha256": "f7098ff6c090d6ae65f5b045d88e1199d509cb0f1afc76ea87d9e421dfdbdd47",
+      "size": 160
+    },
+    "TSTA.freqs.gz": {
+      "md5": "45fbf1410d1739128c25063b92016234",
+      "sha256": "55941423fb19ea933d82829c94f1c9de561e62c75e315fd79c264c40cdc1f975",
+      "size": 12389
+    },
+    "TSTB.freqs.gz": {
+      "md5": "c6da4c459ef20d8b028ac3af4d89cdd8",
+      "sha256": "4af71970cb78682882486aec027ce9a3e254ba11b601e1c6d9221c852ee37fa1",
+      "size": 4886
+    },
+    "data-dictionary.md": {
+      "md5": "a74c4dd8073447bf07f27238e5d3423b",
+      "sha256": "aec00e018401db13ca26345e371ebd96b9b8b8c9d4add6b73e39cfb5e2c940ea",
+      "size": 635
+    },
+    "inventory.csv": {
+      "md5": "5c44870ecd3d1d41e1fa9f6bd44a6dfa",
+      "sha256": "be2f391013a67b3833c565d1bff501c4bf7175192268fb48fea22986bce7a2ce",
+      "size": 309
+    },
+    "inventory.json": {
+      "md5": "91c49d3801c77eced88d7d70e9cee3a1",
+      "sha256": "de3d735720418f4328d5f542a217ab0409ee03a2482311ecd1236187a44c2686",
+      "size": 795
+    },
+    "provenance.csv": {
+      "md5": "cd92de7ecdf9d6754123d960f4d90838",
+      "sha256": "2e71372b2a6ece0748b590ad85949a8091fb530b2ec015b325745cb9d3707e18",
+      "size": 481
+    },
+    "qc-summary.csv": {
+      "md5": "3cdaf21a2207a63595ed181309d75e4a",
+      "sha256": "ff9e728ce2ddf6dac7372f96409db61828c97b872bd7ea7ec6337ab7a30ab1b6",
+      "size": 906
+    }
+  },
+  "metadata_set": true,
+  "release_id": "process-test-v0.1.0",
+  "reserved_doi": "10.5281/zenodo.661093",
+  "schema": 1
+}

@@ -17,9 +17,9 @@ renormalised, gzip CSV with `Haplo,Count,Freq`. Folder: `release-test/`.
 |---|---|---|---|---|
 | C1 | Prepare release folder (drop `Count`, QC, README, dictionary, checksums) | `hfx-prepare-release prepare.json source -o release --work-dir work` | OK. 9 files, 0 errors, 1 warning (one zero frequency) | **F1, F2** |
 | C2 | Zenodo dry run | `hfx-zenodo plan zenodo-release.json --target sandbox --files-dir release` | OK. Fingerprint printed, nothing sent | none |
-| C3 | Draft + upload + verify + review | `hfx-zenodo run ...` | waiting for a sandbox token | |
+| C3 | Draft + upload + verify + review | `hfx-zenodo run zenodo-release.json --target sandbox --files-dir release` | OK 2026-12-15. Draft 661093, reserved DOI 10.5281/zenodo.661093, 9 files uploaded and checksums match. Fingerprint `f9a83bae…17e4` | Token created in the browser (scopes `deposit:write`, `deposit:actions`); Zenodo shows it once, and the browser-automation page snapshot captured it (**F10**) |
 | C4 | Publish (sandbox) | `hfx-zenodo publish ... --approve <fp>` | | |
-| C5 | Community request / accept | `community-status`, `community-accept` | | needs a sandbox community where I am curator |
+| C5 | Community request / accept | `community-status`, `community-accept` | | Community `sip-sandbox` (Martin is owner); Martin must accept |
 | C6 | Manifest | `hfx-zenodo manifest ... -o release-manifest.json` | | |
 | C7 | Lightweight HFX files + sidecar | `hfx-build-release build.json --manifest ... --qc work/qc.json -o hfx/` | | |
 | C8 | Verify | `hfx-verify-release hfx/ --sidecar hfx/sidecar.json --deep` | | |
@@ -67,3 +67,8 @@ renormalised, gzip CSV with `Haplo,Count,Freq`. Folder: `release-test/`.
   subfolders; the code reads one `*.json` and one `*.csv`/`*.parquet` at the folder's top level, and
   ignores `.gz`. A `frequencyLocation` already set to a URL is kept, so the build silently produces a
   remote HFX. → Fix README or code.
+- **F10. Token pages and browser automation.** Zenodo displays a new token once, in the page. When
+  the token is created through browser automation, the automatic page snapshot writes it to disk
+  (`.playwright-mcp/page-*.yml`). It was moved straight into the macOS keychain and the snapshot
+  deleted. → In the guide, have people create the token by hand and store it with
+  `security add-generic-password -s ZENODO_SANDBOX_TOKEN -a "$USER" -w`.
