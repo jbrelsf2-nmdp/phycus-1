@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHYCUS - HFX catalog (Aerial Roots design)</title>
+<style>
+  /* PHYCUS design: Aerial Roots. Editorial, journal / annual-report register.
+     Charcoal, moss and warm off-white. Banyan aerial roots appear as thin vertical rules (inline SVG + borders). */
+  :root {
+    --bg:#f6f3ea; --card:#fdfcf7; --ink:#22262a; --muted:#575a52;
+    --rule:#cfc9b8; --rule-strong:#22262a; --ctl-border:#7d826c;
+    --moss:#3d5219; --moss-deep:#2f3f12; --moss-mid:#6b7f3a; --moss-tint:#e4e9d3;
+    --link:#3d5219; --th-bg:#ebe7d8; --row-hover:#f0ede0; --detail-bg:#f1eee1;
+    --lic-bg:#efe6c8; --lic-ink:#4f3a0c; --none-bg:#f4d9d1; --none-ink:#7a2316;
+    --notice-bg:#ece8d6; --notice-ink:#3b3a2e;
+    --hdr-bg:#1e2225; --hdr-ink:#f6f3ea; --hdr-muted:#b9b8ad; --hdr-link:#d9e3b0; --hdr-stat:#c4d48a; --hdr-rule:#4a5148;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --measure:68ch;
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body { margin:0; font-family:var(--sans); background:var(--bg); color:var(--ink); line-height:1.55; font-size:1rem; }
+  a { color:var(--link); text-underline-offset:.18em; text-decoration-thickness:1px; }
+  a:hover { text-decoration-thickness:2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid var(--moss); outline-offset:2px; }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 24px 56px; }
+  .skip { position:absolute; left:-9999px; top:0; background:var(--bg); color:var(--ink); padding:8px 14px; z-index:10; }
+  .skip:focus { left:8px; top:8px; }
+
+  /* ---- header ---- */
+  header.site { background:var(--hdr-bg); color:var(--hdr-ink); position:relative; overflow:hidden; border-bottom:6px solid var(--moss-mid); }
+  header.site .wrap { position:relative; padding-top:34px; padding-bottom:0; z-index:1; }
+  header.site .kicker { margin:0 0 10px; font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:var(--hdr-stat); font-weight:600; }
+  header.site h1 { margin:0; font-family:var(--serif); font-weight:700; font-size:clamp(3.2rem,10vw,6.4rem); line-height:.95; letter-spacing:-.02em; }
+  header.site p.tag { margin:18px 0 0; max-width:34em; font-family:var(--serif); font-size:clamp(1.1rem,2.2vw,1.45rem); line-height:1.4; color:var(--hdr-ink); }
+  header.site nav { margin:24px 0 0; display:flex; gap:8px 28px; flex-wrap:wrap; font-size:.95rem; }
+  header.site nav a { color:var(--hdr-link); text-decoration:none; border-bottom:1px solid var(--hdr-rule); padding-bottom:2px; }
+  header.site nav a:hover { border-bottom-color:var(--hdr-link); }
+  header.site a:focus-visible { outline-color:var(--hdr-stat); }
+  .aerial { position:absolute; top:0; right:0; width:min(52%,620px); height:100%; color:var(--moss-mid); opacity:.75; z-index:0; pointer-events:none; }
+  .aerial path { vector-effect:non-scaling-stroke; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); margin:36px 0 0; padding:0; border-top:1px solid var(--hdr-rule); }
+  .stats div { display:flex; flex-direction:column; padding:18px 20px 22px 20px; border-left:1px solid var(--hdr-rule); }
+  .stats div:first-child { border-left:0; padding-left:0; }
+  .stats b { font-family:var(--serif); font-size:clamp(1.9rem,4.4vw,3rem); line-height:1.05; font-weight:700; font-variant-numeric:tabular-nums lining-nums; color:var(--hdr-stat); }
+  .stats span { margin-top:6px; font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:var(--hdr-muted); }
+
+  /* ---- intro ---- */
+  .intro { margin:48px 0 8px; }
+  .intro .roots-top { display:block; width:100%; height:44px; color:var(--moss-mid); margin-bottom:-2px; }
+  .intro .roots-top path { vector-effect:non-scaling-stroke; }
+  .intro .mission { font-family:var(--serif); font-size:clamp(1.3rem,2.6vw,1.9rem); line-height:1.35; max-width:30em; margin:0 0 36px; font-weight:400; color:var(--ink); }
+  .paths { display:grid; grid-template-columns:repeat(3,1fr); border-top:2px solid var(--rule-strong); }
+  .paths article { padding:22px 28px 8px; border-left:1px solid var(--rule); display:flex; flex-direction:column; }
+  .paths article:first-child { border-left:0; padding-left:0; }
+  .paths article:last-child { padding-right:0; }
+  .paths h3 { margin:0 0 12px; font-family:var(--serif); font-size:1.45rem; line-height:1.2; color:var(--ink); }
+  .paths p { margin:0 0 18px; font-size:1rem; flex:1; max-width:var(--measure); }
+  .paths .steps { margin:0 0 18px; padding-left:1.3em; flex:1; }
+  .paths .steps li { margin:4px 0; padding-left:.2em; }
+  .paths .steps li::marker { color:var(--moss); font-weight:700; }
+  .paths .btn { align-self:flex-start; }
+  .paths .actions { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+
+  /* ---- notice and headings ---- */
+  .notice { background:var(--notice-bg); color:var(--notice-ink); border-left:5px solid var(--moss); padding:14px 18px; margin:40px 0 8px; font-size:.95rem; max-width:none; }
+  h2 { display:flex; align-items:baseline; gap:16px; font-family:var(--serif); font-size:clamp(1.7rem,3.6vw,2.4rem); line-height:1.15; margin:56px 0 20px; padding-top:14px; border-top:2px solid var(--rule-strong); color:var(--ink); }
+  h2::before { content:""; flex:none; width:2px; height:.9em; background:var(--moss-mid); transform:translateY(.1em); }
+
+  /* ---- collection cards ---- */
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:0; border-top:1px solid var(--rule); }
+  .card { padding:24px 26px 22px; border-bottom:1px solid var(--rule); border-left:1px solid var(--rule); background:transparent; position:relative; }
+  .card:first-child { border-left:0; padding-left:0; }
+  .card h3 { margin:0 0 12px; font-family:var(--serif); font-size:1.35rem; line-height:1.25; }
+  .card h3 .muted { font-family:var(--sans); font-size:.85rem; font-weight:400; white-space:nowrap; }
+  .card dl { display:grid; grid-template-columns:7.5em 1fr; gap:8px 14px; margin:16px 0 0; font-size:.92rem; }
+  .card dt { color:var(--muted); font-size:.74rem; text-transform:uppercase; letter-spacing:.09em; padding-top:.2em; }
+  .card dd { margin:0; overflow-wrap:anywhere; }
+  .card p { margin:16px 0 0; font-size:.92rem; font-weight:600; }
+  @media (min-width:700px) { .card:nth-child(2n+1) { border-left:0; padding-left:0; } }
+
+  .badge { display:inline-block; border-radius:2px; padding:2px 9px; font-size:.78rem; font-weight:600; background:var(--moss-tint); color:var(--moss-deep); margin:0 6px 4px 0; letter-spacing:.01em; }
+  .badge.lic { background:var(--lic-bg); color:var(--lic-ink); }
+  .badge.none { background:var(--none-bg); color:var(--none-ink); }
+
+  /* ---- controls ---- */
+  .controls { display:grid; grid-template-columns:2fr 1.3fr 1fr 1fr; gap:16px; padding:18px 0; margin:0 0 12px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
+  .controls label { display:flex; flex-direction:column; font-size:.74rem; color:var(--muted); gap:6px; text-transform:uppercase; letter-spacing:.1em; font-weight:600; }
+  .controls input, .controls select { padding:10px 12px; border:1px solid var(--ctl-border); border-radius:2px; font:inherit; font-size:.95rem; letter-spacing:normal; text-transform:none; width:100%; background:var(--card); color:var(--ink); min-height:44px; }
+
+  /* ---- table ---- */
+  .tablewrap { border-top:2px solid var(--rule-strong); border-bottom:2px solid var(--rule-strong); overflow-x:auto; background:var(--card); }
+  table { width:100%; min-width:760px; border-collapse:collapse; font-size:.95rem; }
+  th, td { padding:14px 14px; text-align:left; border-bottom:1px solid var(--rule); vertical-align:top; }
+  th:first-child, td:first-child { padding-left:18px; }
+  thead th { background:var(--th-bg); color:var(--ink); white-space:nowrap; font-size:.76rem; text-transform:uppercase; letter-spacing:.1em; border-bottom:2px solid var(--rule-strong); vertical-align:bottom; }
+  th button { all:unset; cursor:pointer; font-weight:700; text-transform:uppercase; letter-spacing:.1em; border-bottom:1px dotted var(--muted); }
+  th button:hover { border-bottom-style:solid; }
+  th button:focus-visible { outline:3px solid var(--moss); outline-offset:3px; }
+  tbody tr.row:hover td { background:var(--row-hover); }
+  tbody tr.row td:first-child strong { font-family:var(--serif); font-size:1.08rem; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums lining-nums; }
+  thead th:nth-child(3), thead th:nth-child(4) { text-align:right; }
+  tr.hidden, tr.detail[hidden] { display:none; }
+  tr.detail td { background:var(--detail-bg); border-left:5px solid var(--moss-mid); padding:24px 24px 26px; }
+  .tablewrap > p { padding:12px 18px; margin:0; font-size:.88rem; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:0; }
+  .grid > div { padding:0 24px; border-left:1px solid var(--rule); min-width:0; }
+  .grid > div:first-child { border-left:0; padding-left:0; }
+  .grid h4 { margin:0 0 12px; font-family:var(--serif); font-size:1.1rem; color:var(--ink); padding-bottom:6px; border-bottom:2px solid var(--moss-mid); display:inline-block; }
+  .grid dl { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:0; font-size:.9rem; }
+  .grid dt { color:var(--muted); font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; padding-top:.25em; }
+  .grid dd { margin:0; overflow-wrap:anywhere; }
+  .grid code { overflow-wrap:anywhere; }
+  .cite { background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--moss-mid); padding:12px 14px; font-family:var(--serif); font-size:.95rem; line-height:1.5; margin-bottom:10px; }
+
+  .btn { display:inline-block; border:1.5px solid var(--moss); color:var(--moss); background:transparent; border-radius:2px; padding:7px 14px; min-height:36px; font:inherit; font-size:.88rem; font-weight:600; cursor:pointer; text-decoration:none; margin:2px 6px 2px 0; }
+  .btn:hover { background:var(--moss-tint); }
+  .btn.primary { background:var(--moss); color:#fff; }
+  .btn.primary:hover { background:var(--moss-deep); border-color:var(--moss-deep); }
+  .muted { color:var(--muted); }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; }
+  footer { color:var(--muted); font-size:.88rem; margin-top:56px; padding-top:18px; border-top:2px solid var(--rule-strong); max-width:none; }
+
+  /* ---- responsive ---- */
+  @media (max-width:900px) {
+    .controls { grid-template-columns:1fr 1fr; }
+    .paths { grid-template-columns:1fr; }
+    .paths article, .paths article:first-child, .paths article:last-child { border-left:0; padding:22px 0 4px; border-top:1px solid var(--rule); }
+    .paths article:first-child { border-top:0; }
+    .aerial { opacity:.45; width:70%; }
+  }
+  @media (max-width:640px) {
+    .wrap { padding:0 18px 40px; }
+    header.site .wrap { padding-top:26px; }
+    .stats { grid-template-columns:1fr 1fr; }
+    .stats div { padding:16px 14px 16px 16px; }
+    .stats div:nth-child(odd) { border-left:0; padding-left:0; }
+    .stats div:nth-child(n+3) { border-top:1px solid var(--hdr-rule); }
+    .controls { grid-template-columns:1fr; }
+    .card, .card:first-child { border-left:0; padding-left:0; padding-right:0; }
+    .grid > div { padding:16px 0; border-left:0; border-top:1px solid var(--rule); }
+    .grid > div:first-child { border-top:0; padding-top:0; }
+    tr.detail td { padding:18px 16px; }
+    h2 { flex-wrap:wrap; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+  /* ---- print ---- */
+  @media print {
+    :root { --bg:#fff; --card:#fff; }
+    body { font-size:10.5pt; color:#000; }
+    header.site { background:#fff; color:#000; border-bottom:2px solid #000; }
+    header.site h1, header.site p.tag, .stats b { color:#000; }
+    header.site .kicker, .stats span, header.site nav a { color:#222; }
+    .aerial, .intro .roots-top, .controls, .btn, .skip, th button:after { display:none; }
+    .stats, .stats div { border-color:#888; }
+    th button { border:0; font-weight:700; }
+    .tablewrap { overflow:visible; border-color:#000; }
+    table { min-width:0; font-size:9.5pt; }
+    tr.row, tr.detail { break-inside:avoid; }
+    tr.detail[hidden] { display:none; }
+    .card, .paths article { break-inside:avoid; }
+    a { color:#000; text-decoration:underline; }
+    a[href^="http"]:after { content:" (" attr(href) ")"; font-size:8pt; word-break:break-all; }
+    .wrap { max-width:none; padding:0; }
+    h2 { break-after:avoid; }
+  }
+</style>
+</head>
+<body>
+{%- macro fmt(n) -%}{{ "{:,}".format(n) if n is not none else "unknown" }}{%- endmacro -%}
+{%- macro licbadge(l) -%}
+  <span class="badge {{ 'none' if l.status == 'none' else 'lic' }}">{{ l.identifier if l.identifier else "no license declared" }}</span>
+{%- endmacro -%}
+<a class="skip" href="#datasets">Skip to datasets</a>
+<header class="site">
+  <svg class="aerial" viewBox="0 0 600 420" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-linecap="round">
+      <path d="M40 0C44 90 36 150 42 250" stroke-width="1"/>
+      <path d="M96 0C92 60 100 120 94 170" stroke-width="1.5"/>
+      <path d="M150 0C156 110 146 190 152 330" stroke-width="1"/>
+      <path d="M214 0C210 70 218 100 212 140" stroke-width="1"/>
+      <path d="M268 0C274 130 262 210 270 380" stroke-width="2"/>
+      <path d="M330 0C326 50 334 90 328 120" stroke-width="1"/>
+      <path d="M384 0C390 100 378 160 386 270" stroke-width="1.5"/>
+      <path d="M446 0C442 80 450 140 444 200" stroke-width="1"/>
+      <path d="M502 0C508 120 496 220 504 340" stroke-width="2"/>
+      <path d="M560 0C556 60 564 110 558 150" stroke-width="1"/>
+    </g>
+    <g fill="currentColor"><circle cx="42" cy="250" r="2.5"/><circle cx="152" cy="330" r="2.5"/><circle cx="270" cy="380" r="3"/><circle cx="504" cy="340" r="3"/><circle cx="386" cy="270" r="2.5"/></g>
+  </svg>
+  <div class="wrap">
+    <p class="kicker">Society for Immune Polymorphism</p>
+    <h1>PHYCUS</h1>
+    <p class="tag">Public Haplotype Frequency Curation Service: a catalog of HFX haplotype frequency datasets.</p>
+    <nav aria-label="Project links">
+      {% for url in catalog.communities %}<a href="{{ url }}">SIP community on Zenodo</a>{% endfor %}
+      <a href="https://github.com/societyforimmunepolymorphism/phycus">Source code</a>
+      <a href="catalog.json">catalog.json</a>
+    </nav>
+    <div class="stats">
+      <div><b>{{ catalog.statistics.datasets }}</b><span>datasets</span></div>
+      <div><b>{{ catalog.statistics.collections }}</b><span>collections</span></div>
+      <div><b>{{ fmt(catalog.collections|map(attribute='detailed_cohort_total')|select|sum) }}</b><span>individuals</span></div>
+      <div><b>{{ fmt(catalog.datasets|map(attribute='haplotypes')|select|sum) }}</b><span>haplotypes</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" aria-labelledby="mission">
+    <svg class="roots-top" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".8">
+        <path d="M0 0V44"/><path d="M120 0C124 14 118 28 122 44"/><path d="M260 0V30"/><path d="M400 0C396 16 404 30 400 44"/><path d="M540 0V22"/><path d="M700 0C704 14 698 30 702 44"/><path d="M840 0V34"/><path d="M980 0C976 16 984 28 980 44"/><path d="M1120 0V26"/><path d="M1200 0V44"/>
+      </g>
+    </svg>
+    <p class="mission" id="mission">An open, community-run catalog of immunogenetic haplotype frequencies.
+    Every dataset is described in the <a href="https://github.com/societyforimmunepolymorphism/hfx">HFX standard</a>,
+    archived on Zenodo with a DOI, and reviewed by curators of the Society for Immune Polymorphism.</p>
+    <div class="paths">
+      <article>
+        <h3>For researchers</h3>
+        <p>Find frequency datasets by population, loci and license. Download complete, untrimmed
+        frequencies, check them against published checksums, and cite them by DOI.</p>
+        <div class="actions"><a class="btn primary" href="#datasets">Browse datasets</a>
+        <a class="btn" href="https://github.com/societyforimmunepolymorphism/hfx-tools#readme">Tools and guide</a></div>
+      </article>
+      <article>
+        <h3>For contributors</h3>
+        <ol class="steps"><li>Package your frequencies as HFX</li><li>Archive them on Zenodo</li>
+        <li>Submit a small HFX file to PHYCUS</li><li>A curator reviews and publishes</li></ol>
+        <div class="actions"><a class="btn primary" href="https://github.com/societyforimmunepolymorphism/hfx-tools/blob/main/docs/zenodo-publishing.md">How to contribute</a></div>
+      </article>
+      <article>
+        <h3>For funders and partners</h3>
+        <p>Shared, versioned and citable frequency data supports transplant donor matching and
+        population genetics. PHYCUS is governed by a neutral scientific society, and its code is
+        open, so any region or registry can run its own instance.</p>
+        <div class="actions"><a class="btn primary" href="https://github.com/societyforimmunepolymorphism">About the project</a></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="notice">{{ catalog.license_notice }}</div>
+
+  <h2>Collections</h2>
+  <div class="cards">
+  {% for c in catalog.collections %}
+    <section class="card" id="collection-{{ c.id }}">
+      <h3>{{ c.title }}{% if c.version %} <span class="muted">{{ c.version }}</span>{% endif %}</h3>
+      {% for l in c.licenses %}<span class="badge {{ 'none' if l == 'none' else 'lic' }}">{{ l if l != 'none' else 'no license declared' }}</span>{% endfor %}
+      <span class="badge">{{ c.datasets }} dataset{{ "" if c.datasets == 1 else "s" }}</span>
+      <dl>
+        {% if c.detailed_datasets or c.overlapping_datasets %}
+        <dt>Contents</dt><dd>{{ c.detailed_datasets }} detailed populations, {{ c.overlapping_datasets }} overlapping broad groups</dd>
+        {% endif %}
+        {% if c.detailed_cohort_total is not none %}<dt>Cohort</dt><dd>{{ fmt(c.detailed_cohort_total) }} (detailed populations only; broad groups overlap and are not added)</dd>{% endif %}
+        {% if c.data_doi %}<dt>Data DOI</dt><dd><a href="https://doi.org/{{ c.data_doi }}">{{ c.data_doi }}</a></dd>{% endif %}
+        {% if c.record_url %}<dt>Zenodo record</dt><dd><a href="{{ c.record_url }}">{{ c.record_url }}</a></dd>{% endif %}
+        {% if c.community_url %}<dt>Community</dt><dd><a href="{{ c.community_url }}">{{ c.community }}</a></dd>{% endif %}
+        {% if c.publication_date %}<dt>Published</dt><dd>{{ c.publication_date }}</dd>{% endif %}
+      </dl>
+      <p><a href="#datasets" data-collection="{{ c.id }}" class="show-collection">Show these datasets</a></p>
+    </section>
+  {% endfor %}
+  </div>
+
+  <h2 id="datasets">Datasets</h2>
+  <div class="controls">
+    <label>Search<input type="search" id="q" placeholder="population, locus, DOI, file"></label>
+    <label>Collection<select id="fCollection"><option value="">All</option>
+      {% for c in catalog.collections %}<option value="{{ c.id }}">{{ c.title }}</option>{% endfor %}</select></label>
+    <label>Level<select id="fLevel"><option value="">All</option><option value="detailed">Detailed</option><option value="broad">Broad group</option></select></label>
+    <label>License<select id="fLicense"><option value="">All</option>
+      {% for l in catalog.statistics.datasets_by_license %}<option value="{{ l }}">{{ l if l != 'none' else 'no license declared' }}</option>{% endfor %}</select></label>
+  </div>
+
+  <div class="tablewrap">
+  {% if catalog.datasets %}
+  <table id="tbl">
+    <thead><tr>
+      <th><button data-col="0">Population</button></th>
+      <th><button data-col="1">Level</button></th>
+      <th><button data-col="2">Cohort</button></th>
+      <th><button data-col="3">Haplotypes</button></th>
+      <th><button data-col="4">Loci</button></th>
+      <th><button data-col="5">License</button></th>
+      <th>Details</th>
+    </tr></thead>
+    <tbody>
+    {% for d in catalog.datasets %}
+    {% set lic = d.license.data %}
+    <tr class="row" data-collection="{{ d.collection }}" data-level="{{ d.population_level or '' }}" data-license="{{ lic.identifier or 'none' }}"
+        data-text="{{ [d.population, d.population_name, d.broad_group, d.hfx_file, d.loci|join(' '), d.identifiers.data_doi, d.identifiers.publication_doi, d.method, d.data_source]|select|join(' ')|lower }}">
+      <td><strong>{{ d.population }}</strong>{% if d.population_name %}<br><span class="muted">{{ d.population_name }}</span>{% endif %}
+        {% if d.broad_group and d.population_level == 'detailed' %}<br><span class="muted">in {{ d.broad_group }}</span>{% endif %}</td>
+      <td>{{ d.population_level or 'unknown' }}</td>
+      <td class="num" data-sort="{{ d.cohort_size if d.cohort_size is not none else -1 }}">{{ fmt(d.cohort_size) }}</td>
+      <td class="num" data-sort="{{ d.haplotypes if d.haplotypes is not none else -1 }}">{{ fmt(d.haplotypes) }}</td>
+      <td>{{ d.loci|join(', ') }}</td>
+      <td>{{ licbadge(lic) }}</td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-{{ loop.index }}">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-{{ loop.index }}" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd>{{ licbadge(lic) }}
+              {% if lic.url %}<a href="{{ lic.url }}">license text</a>{% endif %}
+              {% if lic.name %}<br>{{ lic.name }}{% endif %}</dd>
+            {% if lic.restrictions %}<dt>Restrictions</dt><dd>{{ lic.restrictions|join('; ') }}. Publicly available under {{ lic.identifier }}, not unrestricted open data.</dd>{% endif %}
+            {% if lic.status == 'none' %}<dt>Note</dt><dd>No license is declared in the HFX file. Ask the rights holder before reuse.</dd>{% endif %}
+            {% if lic.description %}<dt>Rights statement</dt><dd>{{ lic.description }}</dd>{% endif %}
+            <dt>Metadata license</dt><dd>{{ d.license.metadata if d.license.metadata else 'not stated' }}</dd>
+            <dt>Access rights</dt><dd>{{ d.license.access_rights if d.license.access_rights else 'not stated' }}</dd>
+            <dt>Attribution</dt><dd>{{ d.license.attribution or 'not stated' }}</dd>
+            {% if d.license.derived_from %}<dt>Derived from</dt><dd>{{ d.license.derived_from }}</dd>{% endif %}
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          {% if d.citation %}
+          <div class="cite" id="cite-{{ loop.index }}">{{ d.citation }}</div>
+          <button class="btn copy" data-target="cite-{{ loop.index }}">Copy citation</button>
+          {% else %}<p class="muted">No data DOI is recorded for this submission, so no data citation is available.</p>{% endif %}
+          {% if d.identifiers.publication_doi %}<p>Paper: <a href="https://doi.org/{{ d.identifiers.publication_doi }}">doi:{{ d.identifiers.publication_doi }}</a>{% if d.producer and d.producer.publication_year %} ({{ d.producer.publication_year }}){% endif %}</p>{% endif %}
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          {% set f = d.downloads.frequency_data %}
+          {% if f.url %}<a class="btn primary" href="{{ f.url }}">Frequency data{% if f.bytes is not none %} ({{ f.bytes|filesize }}){% endif %}</a>{% endif %}
+          <a class="btn" href="{{ d.downloads.hfx_url }}">HFX file</a>
+          {% if d.downloads.zenodo_record %}<a class="btn" href="{{ d.downloads.zenodo_record }}">Zenodo record</a>{% endif %}
+          {% if d.identifiers.publication_doi %}<a class="btn" href="https://doi.org/{{ d.identifiers.publication_doi }}">Paper DOI</a>{% endif %}
+          {% if not f.url %}<p class="muted">No public frequency data URL is recorded.</p>{% endif %}
+          {% if f.sha256 %}<p class="muted">SHA-256 <code>{{ f.sha256 }}</code></p>{% endif %}
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>{{ d.method or 'unknown' }}</dd>
+            <dt>Data source</dt><dd>{{ d.data_source or 'unknown' }}</dd>
+            <dt>Nomenclature</dt><dd>{{ d.nomenclature }}</dd>
+            <dt>Species</dt><dd>{{ d.species or 'unknown' }}</dd>
+            <dt>Trimmed</dt><dd>{{ 'unknown' if d.trimmed is none else ('yes' if d.trimmed else 'no') }}</dd>
+            <dt>HFX schema</dt><dd>{{ d.schema_version or 'unknown' }}</dd>
+            <dt>hfxID</dt><dd>{{ d.identifiers.hfx_id or 'none' }}</dd>
+            <dt>Data DOI</dt><dd>{% if d.identifiers.data_doi %}<a href="https://doi.org/{{ d.identifiers.data_doi }}">{{ d.identifiers.data_doi }}</a>{% else %}none{% endif %}</dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted" style="padding:0 12px">Showing <span id="count">{{ catalog.datasets|length }}</span> of {{ catalog.datasets|length }} datasets</p>
+  {% else %}<p class="muted" style="padding:20px">No HFX submissions found.</p>{% endif %}
+  </div>
+
+  <footer>Generated {{ now }} from the HFX files and catalog sidecars in <a href="https://github.com/societyforimmunepolymorphism/phycus">phycus</a>. Machine-readable: <a href="catalog.json">catalog.json</a>.</footer>
+</main>
+
+<script>
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('tr.row'));
+  var q = document.getElementById('q'), fc = document.getElementById('fCollection'),
+      fl = document.getElementById('fLevel'), fi = document.getElementById('fLicense');
+  function apply() {
+    var text = q.value.trim().toLowerCase(), n = 0;
+    rows.forEach(function (r) {
+      var ok = (!text || r.dataset.text.indexOf(text) >= 0) && (!fc.value || r.dataset.collection === fc.value) &&
+               (!fl.value || r.dataset.level === fl.value) && (!fi.value || r.dataset.license === fi.value);
+      r.classList.toggle('hidden', !ok);
+      if (ok) n++; else r.nextElementSibling.hidden = true;
+    });
+    var c = document.getElementById('count'); if (c) c.textContent = n;
+  }
+  [q, fc, fl, fi].forEach(function (e) { e.addEventListener('input', apply); });
+  document.querySelectorAll('.show-collection').forEach(function (a) {
+    a.addEventListener('click', function () { fc.value = a.dataset.collection; apply(); });
+  });
+  document.querySelectorAll('.toggle').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = document.getElementById(b.getAttribute('aria-controls')), open = d.hidden;
+      d.hidden = !open; b.setAttribute('aria-expanded', open);
+    });
+  });
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.dataset.target).textContent.trim();
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; });
+    });
+  });
+  var asc = {};
+  document.querySelectorAll('th button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = +b.dataset.col, dir = asc[i] = !asc[i], body = document.querySelector('#tbl tbody');
+      function key(r) { var c = r.children[i]; return c.dataset.sort !== undefined ? +c.dataset.sort : c.textContent.trim().toLowerCase(); }
+      rows.slice().sort(function (a, c) {
+        var x = key(a), y = key(c); return (x < y ? -1 : x > y ? 1 : 0) * (dir ? 1 : -1);
+      }).forEach(function (r) { body.appendChild(r); body.appendChild(r.nextElementSibling); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
