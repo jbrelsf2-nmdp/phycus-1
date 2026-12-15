@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHYCUS - HFX catalog (Herbarium design)</title>
+<style>
+  /* PHYCUS design: Herbarium. A botanical plate: parchment, ink, olive and sepia with serif type. Scholarly and classic. */
+  :root { --font:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif; --display:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif; --h1-track:.08em; --h1-weight:600; --bg:#f4ecd8; --ink:#2b2a26; --muted:#5f5644; --line:#d8cbab; --card:#fbf6ea; --link:#4a5a2a; --accent:#566a34; --on-accent:#fbf6ea; --btn-ink:#4a5a2a; --h2:#3d3a2c; --leaf:#8a9a5b; --leaf2:#566a34; --vein:#3d3a2c; --bark:#8a6a3b; --fruit:#7b3f6e; --fruit-hi:#c07aa8; --hdr-bg:#efe4c8; --hdr-ink:#2b2a26; --hdr-link:#6b4e1f; --hdr-rule:#cbb98f; --hdr-stat:#4a5a2a; --notice-bg:#f8f0dc; --notice-line:#8a6a3b; --notice-ink:#4a3c22; --badge-bg:#e6e2c8; --badge-ink:#3d3a2c; --lic-bg:#ead9b4; --lic-ink:#5a4222; --none-bg:#ecd2c4; --none-ink:#6e2a18; --th-bg:#efe6cf; --th-ink:#3d3a2c; --row-line:#e6dcc2; --row-hover:#f7f0de; --detail-bg:#f8f2e3; --input-bg:#fbf6ea; --radius:2px; --shadow:none; --bullet-radius:50% 0; --bullet-rot:rotate(45deg); }
+
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:var(--font); background:var(--bg); color:var(--ink); line-height:1.5; }
+  a { color:var(--link); }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 22px 44px; }
+  header.site { background:var(--hdr-bg); color:var(--hdr-ink); padding:30px 0 0; position:relative; overflow:hidden; }
+  header.site .brand { display:flex; align-items:center; gap:16px; }
+  header.site .emblem { width:64px; height:64px; flex:none; }
+  header.site h1 { margin:0; font-family:var(--display); font-size:2.3rem; letter-spacing:var(--h1-track); font-weight:var(--h1-weight); }
+  header.site p.tag { margin:2px 0 0; color:#4a4333; max-width:760px; }
+  header.site nav { margin:16px 0 0; display:flex; gap:20px; flex-wrap:wrap; font-size:.95rem; }
+  header.site nav a { color:var(--hdr-link); text-decoration:none; border-bottom:1px solid transparent; }
+  header.site nav a:hover { border-bottom-color:currentColor; }
+  .stats { display:flex; gap:28px; flex-wrap:wrap; margin:22px 0 0; padding:14px 0 18px; border-top:1px solid var(--hdr-rule); }
+  .stats div { display:flex; flex-direction:column; }
+  .stats b { font-family:var(--display); font-size:1.55rem; font-variant-numeric:tabular-nums; color:var(--hdr-stat); }
+  .stats span { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:#4a4333; }
+  header.site .roots { display:block; width:100%; height:40px; color:var(--hdr-ink); margin-top:-6px; }
+  .notice { background:var(--notice-bg); border-left:4px solid var(--notice-line); border-radius:var(--radius); padding:10px 14px; margin:22px 0; font-size:.9rem; color:var(--notice-ink); }
+  h2 { font-family:var(--display); font-size:1.35rem; margin:30px 0 12px; color:var(--h2); }
+  h2::before { content:""; display:inline-block; width:12px; height:12px; margin-right:9px; border-radius:var(--bullet-radius); background:var(--accent); vertical-align:middle; transform:var(--bullet-rot); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); border-top:4px solid var(--accent); }
+  .card h3 { margin:0 0 8px; font-family:var(--display); font-size:1.08rem; }
+  .card dl { display:grid; grid-template-columns:auto 1fr; gap:3px 12px; margin:12px 0 0; font-size:.88rem; }
+  .card dt { color:var(--muted); } .card dd { margin:0; overflow-wrap:anywhere; }
+  .badge { display:inline-block; border-radius:999px; padding:1px 9px; font-size:.78rem; background:var(--badge-bg); color:var(--badge-ink); margin-right:4px; }
+  .badge.lic { background:var(--lic-bg); color:var(--lic-ink); } .badge.none { background:var(--none-bg); color:var(--none-ink); }
+  .controls { display:flex; flex-wrap:wrap; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:12px; margin-bottom:12px; box-shadow:var(--shadow); }
+  .controls label { display:flex; flex-direction:column; font-size:.78rem; color:var(--muted); gap:3px; text-transform:uppercase; letter-spacing:.04em; }
+  .controls input, .controls select { padding:7px 9px; border:1px solid var(--line); border-radius:calc(var(--radius) / 2); font-size:.92rem; min-width:180px; background:var(--input-bg); color:var(--ink); }
+  .controls input:focus, .controls select:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .tablewrap { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow-x:auto; box-shadow:var(--shadow); }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--row-line); vertical-align:top; }
+  th { background:var(--th-bg); color:var(--th-ink); white-space:nowrap; }
+  th button { all:unset; cursor:pointer; font-weight:600; }
+  th button:focus-visible { outline:2px solid var(--accent); }
+  tbody tr.row:hover td { background:var(--row-hover); }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.hidden, tr.detail[hidden] { display:none; }
+  tr.detail td { background:var(--detail-bg); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+  .grid h4 { margin:0 0 6px; font-size:.95rem; color:var(--h2); }
+  .grid dl { display:grid; grid-template-columns:auto 1fr; gap:3px 10px; margin:0; font-size:.85rem; }
+  .grid dt { color:var(--muted); } .grid dd { margin:0; overflow-wrap:anywhere; }
+  .cite { background:var(--card); border:1px solid var(--line); border-radius:calc(var(--radius) / 2); padding:8px; font-size:.85rem; }
+  .btn { display:inline-block; border:1px solid var(--accent); color:var(--btn-ink); background:transparent; border-radius:999px; padding:3px 11px; font-size:.82rem; cursor:pointer; text-decoration:none; margin:2px 4px 2px 0; }
+  .btn.primary { background:var(--accent); color:var(--on-accent); }
+  .muted { color:var(--muted); } code { font-size:.82rem; }
+  footer { color:var(--muted); font-size:.85rem; text-align:center; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
+
+  .intro { margin:26px 0 6px; }
+  .intro .mission { font-family:var(--display); font-size:1.18rem; line-height:1.55; max-width:900px; margin:0 0 18px; color:var(--h2); }
+  .paths { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+  .paths article { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 16px; box-shadow:var(--shadow); display:flex; flex-direction:column; }
+  .paths h3 { margin:0 0 8px; font-family:var(--display); font-size:1.05rem; color:var(--h2); }
+  .paths p { margin:0 0 12px; font-size:.92rem; flex:1; }
+  .paths .steps { margin:0 0 12px; padding-left:1.2em; font-size:.92rem; flex:1; }
+  .paths .steps li { margin:2px 0; }
+  .paths .btn { align-self:flex-start; }
+
+  /* ---- Herbarium refinements ---- */
+  html { scroll-behavior:smooth; }
+  body { font-size:1.0625rem; line-height:1.6; font-variant-numeric:lining-nums; text-rendering:optimizeLegibility; }
+  h1,h2,h3,h4 { font-kerning:normal; }
+  header.site { border-bottom:3px double #6b4e1f; padding-top:28px; }
+  header.site h1 { text-transform:uppercase; font-size:clamp(1.7rem,5vw,2.3rem); }
+  header.site p.tag { font-style:italic; }
+  header.site .emblem { filter:drop-shadow(0 1px 0 rgba(43,42,38,.15)); }
+  header.site nav { gap:8px 22px; }
+  header.site nav a { padding:2px 0; }
+  .stats { gap:12px 36px; }
+  .stats div { padding-right:36px; border-right:1px solid var(--hdr-rule); }
+  .stats div:last-child { border-right:0; padding-right:0; }
+  .stats b { font-weight:600; }
+  :focus-visible { outline:3px solid #3f5226; outline-offset:2px; }
+  a:focus-visible, .btn:focus-visible { border-radius:2px; }
+  .intro .mission { font-size:1.2rem; }
+  .intro .mission::first-letter { font-size:2.6em; float:left; line-height:.85; padding:.06em .08em 0 0; color:var(--accent); }
+  h2 { font-style:italic; font-weight:600; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  /* specimen-label cards: double-ruled frame, small-caps tag line */
+  .card, .paths article { border:1px solid #b9a97f; border-top:1px solid #b9a97f; outline:1px solid var(--line); outline-offset:3px; margin:4px; position:relative; }
+  .card::before { content:"Collection"; display:block; font-variant:small-caps; letter-spacing:.12em; font-size:.8rem; color:var(--muted); border-bottom:1px dotted #b9a97f; padding-bottom:5px; margin-bottom:10px; }
+  .paths h3 { font-variant:small-caps; letter-spacing:.06em; font-size:1.12rem; border-bottom:1px dotted #b9a97f; padding-bottom:6px; }
+  .card h3 { font-size:1.15rem; line-height:1.3; }
+  .card dl { font-size:.92rem; }
+  .card dt { font-variant:small-caps; letter-spacing:.05em; }
+  .badge { border-radius:2px; border:1px solid rgba(61,58,44,.35); padding:1px 8px; font-size:.8rem; }
+  .btn { border-radius:2px; padding:5px 12px; font-size:.88rem; min-height:32px; }
+  .btn:hover { background:var(--hdr-bg); }
+  .btn.primary:hover { background:#455728; color:#fbf6ea; }
+  .controls { gap:12px 16px; }
+  .controls input, .controls select { border-color:#8a7c5a; min-height:38px; font-family:inherit; }
+  .controls label { font-size:.8rem; }
+  .tablewrap { border-color:#b9a97f; }
+  table { font-size:.95rem; font-variant-numeric:tabular-nums lining-nums; }
+  th { font-variant:small-caps; letter-spacing:.06em; border-bottom:2px solid #b9a97f; position:sticky; top:0; }
+  th button { color:inherit; font:inherit; font-weight:600; }
+  th button:hover { text-decoration:underline; }
+  th button:focus-visible { outline:3px solid #3f5226; outline-offset:2px; }
+  tbody tr.row:nth-child(4n+1) td { background:rgba(239,230,207,.28); }
+  td.num { white-space:nowrap; }
+  .grid h4 { font-variant:small-caps; letter-spacing:.06em; font-size:1rem; border-bottom:1px dotted #b9a97f; padding-bottom:4px; }
+  code { word-break:break-all; font-size:.8rem; }
+  footer a { color:var(--link); }
+  @media (max-width:640px) {
+    .wrap { padding:0 14px 36px; }
+    .brand { gap:12px; } header.site .emblem { width:48px; height:48px; }
+    .cards { grid-template-columns:1fr; }
+    .stats div { padding-right:20px; } .stats { gap:12px 20px; }
+    .intro .mission::first-letter { font-size:2.2em; }
+    .controls input, .controls select { min-width:0; width:100%; }
+    .controls label { flex:1 1 100%; }
+    th, td { padding:8px 8px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  @media print {
+    :root { --bg:#fff; --card:#fff; }
+    body { background:#fff; font-size:10.5pt; }
+    header.site { background:#fff; border-bottom:2px solid #000; }
+    .controls, nav, .btn, th button, .toggle { display:none !important; }
+    .card, .paths article, .tablewrap { break-inside:avoid; outline:0; box-shadow:none; }
+    th { position:static; }
+    a { color:#000; text-decoration:underline; }
+    .tablewrap { overflow:visible; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "DataCatalog",
+  "name": "PHYCUS HFX catalog",
+  "description": "Catalog of population haplotype frequency datasets described with HFX metadata. Each entry carries the license its rights holder chose for the data. The catalog does not relicense any dataset, and a public download is not unrestricted open data. Metadata license, data license and access rights are recorded separately. No catalog-wide license is declared. Read the license text, or ask the rights holder, before reuse; this catalog gives no legal advice.",
+  "sameAs": [
+    "https://zenodo.org/communities/sip"
+  ],
+  "dataset": [
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [African American (AAFA)]",
+      "description": "Haplotype frequency estimates for African American (Homo sapiens). Estimated from a cohort of 675,301 individuals. The dataset lists 2,995,175 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "AAFA.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/AAFA.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "46891022 B",
+          "sha256": "4ec2d3e14da417a2c3c319b11113e8c6a4c9060a4af990df2fb3938242b74e04"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Black (AFA)]",
+      "description": "Haplotype frequency estimates for Black (Homo sapiens). Estimated from a cohort of 910,227 individuals. The dataset lists 3,915,357 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "AFA.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/AFA.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "61117766 B",
+          "sha256": "3a1d23b140092347dbad41ce2e753c3e4ec2d9fe35e913085e1db6e98bb32288"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [African (AFB)]",
+      "description": "Haplotype frequency estimates for African (Homo sapiens). Estimated from a cohort of 64,294 individuals. The dataset lists 851,309 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "AFB.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/AFB.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "12681647 B",
+          "sha256": "a96d24c153c4a901983cb74ff56ef2f732c4b49ecd5e354eba3d1c5b08b433ee"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [South Asian (AINDI)]",
+      "description": "Haplotype frequency estimates for South Asian (Homo sapiens). Estimated from a cohort of 344,231 individuals. The dataset lists 1,715,154 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "AINDI.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/AINDI.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "24653951 B",
+          "sha256": "b31c49a7d29f49f3049fecb247346aa928bd027c40b4ce3b009553cd477d33c2"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native South or Central American (AISC)]",
+      "description": "Haplotype frequency estimates for Native South or Central American (Homo sapiens). Estimated from a cohort of 10,304 individuals. The dataset lists 97,386 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "AISC.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/AISC.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "1313294 B",
+          "sha256": "ff5f29114428119360280b39c86fc8453e9f3a765c42d32b1c1a29fb5e3f5273"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native Alaskan (ALANAM)]",
+      "description": "Haplotype frequency estimates for Native Alaskan (Homo sapiens). Estimated from a cohort of 5,025 individuals. The dataset lists 25,208 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "ALANAM.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/ALANAM.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "297395 B",
+          "sha256": "7a1b926469aaf95b80a57919acb7de5a7eb4983336a936e4ca29bba3ba2732ce"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native North American (AMIND)]",
+      "description": "Haplotype frequency estimates for Native North American (Homo sapiens). Estimated from a cohort of 51,968 individuals. The dataset lists 385,168 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "AMIND.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/AMIND.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "5609662 B",
+          "sha256": "58f987abe569da1e3d9de060ba8fe10b322e98a9025121672ad8667867af0473"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Asian or Pacific Islander (API)]",
+      "description": "Haplotype frequency estimates for Asian or Pacific Islander (Homo sapiens). Estimated from a cohort of 1,060,005 individuals. The dataset lists 4,263,252 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "API.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/API.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "61473231 B",
+          "sha256": "0ce9cd86caf169e93cb0657633738c43d992873941a2e4e84a717c03b436345f"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Black Caribbean (CARB)]",
+      "description": "Haplotype frequency estimates for Black Caribbean (Homo sapiens). Estimated from a cohort of 60,960 individuals. The dataset lists 707,438 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "CARB.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/CARB.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "10588986 B",
+          "sha256": "e0f3eac6b05abdbf503656257a3e7a595834563fb6f460ed7005d4b61f255d36"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Hispanic Caribbean (CARHIS)]",
+      "description": "Haplotype frequency estimates for Hispanic Caribbean (Homo sapiens). Estimated from a cohort of 170,075 individuals. The dataset lists 1,114,953 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "CARHIS.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/CARHIS.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "17253557 B",
+          "sha256": "5f62f6f1af4f3a7e80b98f2c2c40c91b517842073c20ff8dceb2cf5835de27db"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native Caribbean (CARIBI)]",
+      "description": "Haplotype frequency estimates for Native Caribbean (Homo sapiens). Estimated from a cohort of 36,551 individuals. The dataset lists 243,677 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "CARIBI.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/CARIBI.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "3557014 B",
+          "sha256": "d8e4edf45c9776fe41eca2dc672c680b5539aa7309a59b80ccfad4ea2807a21e"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [White (CAU)]",
+      "description": "Haplotype frequency estimates for White (Homo sapiens). Estimated from a cohort of 6,145,749 individuals. The dataset lists 5,335,943 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "CAU.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/CAU.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "80640024 B",
+          "sha256": "ccb9e7554932d110780dbc2b93c5a94274a6bf47d1940779ee2fd88767f2da6e"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [White European (EURCAU)]",
+      "description": "Haplotype frequency estimates for White European (Homo sapiens). Estimated from a cohort of 3,054,512 individuals. The dataset lists 4,188,436 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "EURCAU.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/EURCAU.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "59260781 B",
+          "sha256": "8b6e05d84d4e2cbdb9e85e46085d783911a4def8d16c7b5bdd992338dd6c319b"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Filipino (FILII)]",
+      "description": "Haplotype frequency estimates for Filipino (Homo sapiens). Estimated from a cohort of 93,484 individuals. The dataset lists 511,543 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "FILII.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/FILII.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "7047473 B",
+          "sha256": "880827452123026425f9ecaa2f9969cd6d7ae3645ee792e983f425ad31545386"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Hawaiian or Pacific Islander (HAWI)]",
+      "description": "Haplotype frequency estimates for Hawaiian or Pacific Islander (Homo sapiens). Estimated from a cohort of 21,051 individuals. The dataset lists 145,502 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "HAWI.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/HAWI.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "2043272 B",
+          "sha256": "6658a018cba6d9c2932d216aea6398eb9e046b0664211e93fd82c74c638d75a5"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Hispanic (HIS)]",
+      "description": "Haplotype frequency estimates for Hispanic (Homo sapiens). Estimated from a cohort of 1,439,993 individuals. The dataset lists 5,368,793 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "HIS.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/HIS.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "79104160 B",
+          "sha256": "28de5d04881a96dce2fc7a47ba19170cd2c10336f4cb634aa5635f6cc07e4d6c"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Japanese (JAPI)]",
+      "description": "Haplotype frequency estimates for Japanese (Homo sapiens). Estimated from a cohort of 36,257 individuals. The dataset lists 152,963 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "JAPI.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/JAPI.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "2273612 B",
+          "sha256": "8f813ef1b121edfa15c8ce98d68d8d33387ef6d1fb254ebee0d9727cf9b1ccbf"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Korean (KORI)]",
+      "description": "Haplotype frequency estimates for Korean (Homo sapiens). Estimated from a cohort of 125,879 individuals. The dataset lists 460,461 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "KORI.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/KORI.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "6896355 B",
+          "sha256": "ef6181edd1f073652c9d28b2acc07b36bb858f9166323a54d1884a08483c18a9"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Middle Eastern or North African (MENAFC)]",
+      "description": "Haplotype frequency estimates for Middle Eastern or North African (Homo sapiens). Estimated from a cohort of 179,594 individuals. The dataset lists 1,436,144 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "MENAFC.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/MENAFC.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "20676816 B",
+          "sha256": "e867ffbe1a65da94f05a7b2157a872344161f47207a0ecffa34b40e9b722f42f"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Mexican (MSWHIS)]",
+      "description": "Haplotype frequency estimates for Mexican (Homo sapiens). Estimated from a cohort of 431,605 individuals. The dataset lists 2,695,472 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "MSWHIS.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/MSWHIS.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "38338049 B",
+          "sha256": "eccf76e9a268aaea8d8ee95f5d4bca96a80d8298cb8bf66787ab8343cf653ac3"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native American (NAM)]",
+      "description": "Haplotype frequency estimates for Native American (Homo sapiens). Estimated from a cohort of 115,108 individuals. The dataset lists 1,121,147 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "NAM.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/NAM.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "16264461 B",
+          "sha256": "c95ecc785f3f3c35b28e67887496bbb6482883929ed402964c82244a7468a4e2"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Chinese (NCHI)]",
+      "description": "Haplotype frequency estimates for Chinese (Homo sapiens). Estimated from a cohort of 184,972 individuals. The dataset lists 1,173,785 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "NCHI.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/NCHI.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "16354289 B",
+          "sha256": "f30711caa74aa2bbea4463fa6dd56676bfea1b428329fa3e1326d5cfe87a186c"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Hispanic South or Central American (SCAHIS)]",
+      "description": "Haplotype frequency estimates for Hispanic South or Central American (Homo sapiens). Estimated from a cohort of 249,848 individuals. The dataset lists 2,363,773 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "SCAHIS.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/SCAHIS.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "34366437 B",
+          "sha256": "40425725b0f6537692fe69144dde6574c52344731507b7bb7462c0cab3501196"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Black South or Central American (SCAMB)]",
+      "description": "Haplotype frequency estimates for Black South or Central American (Homo sapiens). Estimated from a cohort of 7,546 individuals. The dataset lists 80,537 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "SCAMB.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/SCAMB.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "1158250 B",
+          "sha256": "1ab9686cba2f7889064ac8f13df296fe783c8a75d4be6760a155cb4a1b7f8996"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Southeast Asian (SCSEAI)]",
+      "description": "Haplotype frequency estimates for Southeast Asian (Homo sapiens). Estimated from a cohort of 56,185 individuals. The dataset lists 703,582 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "SCSEAI.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/SCSEAI.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "9915174 B",
+          "sha256": "222b5b2bb55069996b647e560964ad91956c7e0a15fc055441331c0ea8b77867"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Vietnamese (VIET)]",
+      "description": "Haplotype frequency estimates for Vietnamese (Homo sapiens). Estimated from a cohort of 84,040 individuals. The dataset lists 456,732 haplotypes. Loci: A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1. Method: Expectation-Maximization (EM). Data source: Registry (NMDP - National Marrow Donor Program). Nomenclature: IPD-IMGT/HLA 3.57.0. Part of the collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies. Described by an HFX (haplotype frequency exchange) metadata file listed in the PHYCUS catalog.",
+      "identifier": "https://doi.org/10.5281/zenodo.25205224",
+      "url": "https://zenodo.org/records/25205224",
+      "version": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)"
+      },
+      "citation": "https://doi.org/10.1016/j.humimm.2026.111792",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": {
+        "@type": "DataCatalog",
+        "name": "PHYCUS HFX catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "VIET.freqs.gz",
+          "contentUrl": "https://zenodo.org/api/records/25205224/files/VIET.freqs.gz/content",
+          "encodingFormat": "application/gzip",
+          "contentSize": "6530492 B",
+          "sha256": "f394bf0bef6603cc247802dd38a4fe797f48209e373980613a0d98f28a6a17e4"
+        }
+      ],
+      "variableMeasured": "Haplotype frequency"
+    }
+  ]
+}
+</script>
+</head>
+<body><header class="site"><div class="wrap">
+  <div class="brand">
+    <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+  <path d="M32 4C17 14 10 28 12 42c2 10 10 17 20 18 10-1 18-8 20-18 2-14-5-28-20-38z" fill="var(--leaf)"/>
+  <path d="M32 8v52" stroke="var(--vein)" stroke-width="2" fill="none"/>
+  <path d="M32 20l-10 6M32 20l10 6M32 30l-13 7M32 30l13 7M32 40l-12 7M32 40l12 7" stroke="var(--vein)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</svg>
+    <div>
+      <h1>PHYCUS</h1>
+      <p class="tag">Public Haplotype Frequency Curation Service: a catalog of HFX haplotype frequency datasets.</p>
+    </div>
+  </div>
+  <nav>
+    <a href="https://zenodo.org/communities/sip">SIP community on Zenodo</a>
+    <a href="https://github.com/societyforimmunepolymorphism/phycus">Source code</a>
+    <a href="catalog.json">catalog.json</a>
+  </nav>
+  <div class="stats">
+    <div><b>26</b><span>datasets</span></div>
+    <div><b>1</b><span>collections</span></div>
+    <div><b>5,943,682</b><span>individuals</span></div>
+    <div><b>42,508,890</b><span>haplotypes</span></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="intro" aria-labelledby="mission">
+    <p class="mission" id="mission">An open, community-run catalog of immunogenetic haplotype frequencies.
+    Every dataset is described in the <a href="https://github.com/societyforimmunepolymorphism/hfx">HFX standard</a>,
+    archived on Zenodo with a DOI, and reviewed by curators of the Society for Immune Polymorphism.</p>
+    <div class="paths">
+      <article>
+        <h3>For researchers</h3>
+        <p>Find frequency datasets by population, loci and license. Download complete, untrimmed
+        frequencies, check them against published checksums, and cite them by DOI.</p>
+        <a class="btn primary" href="#datasets">Browse datasets</a>
+        <a class="btn" href="https://github.com/societyforimmunepolymorphism/hfx-tools#readme">Tools and guide</a>
+      </article>
+      <article>
+        <h3>For contributors</h3>
+        <ol class="steps"><li>Package your frequencies as HFX</li><li>Archive them on Zenodo</li>
+        <li>Submit a small HFX file to PHYCUS</li><li>A curator reviews and publishes</li></ol>
+        <a class="btn primary" href="https://github.com/societyforimmunepolymorphism/hfx-tools/blob/main/docs/zenodo-publishing.md">How to contribute</a>
+      </article>
+      <article>
+        <h3>For funders and partners</h3>
+        <p>Shared, versioned and citable frequency data supports transplant donor matching and
+        population genetics. PHYCUS is governed by a neutral scientific society, and its code is
+        open, so any region or registry can run its own instance.</p>
+        <a class="btn primary" href="https://github.com/societyforimmunepolymorphism">About the project</a>
+      </article>
+    </div>
+  </section>
+
+  <div class="notice">Each entry carries the license its rights holder chose for the data. The catalog does not relicense any dataset, and a public download is not unrestricted open data. Metadata license, data license and access rights are recorded separately. No catalog-wide license is declared. Read the license text, or ask the rights holder, before reuse; this catalog gives no legal advice.</div>
+
+  <h2>Collections</h2>
+  <div class="cards">
+  
+    <section class="card" id="collection-us-hla-untrimmed-v1.0.0">
+      <h3>Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies <span class="muted">1.0.0</span></h3>
+      <span class="badge lic">CC-BY-NC-ND-4.0</span>
+      <span class="badge">26 datasets</span>
+      <dl>
+        
+        <dt>Contents</dt><dd>21 detailed populations, 5 overlapping broad groups</dd>
+        
+        <dt>Cohort</dt><dd>5,943,682 (detailed populations only; broad groups overlap and are not added)</dd>
+        <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+        <dt>Zenodo record</dt><dd><a href="https://zenodo.org/records/25205224">https://zenodo.org/records/25205224</a></dd>
+        <dt>Community</dt><dd><a href="https://zenodo.org/communities/sip">sip</a></dd>
+        <dt>Published</dt><dd>2026-12-14</dd>
+      </dl>
+      <p><a href="#datasets" data-collection="us-hla-untrimmed-v1.0.0" class="show-collection">Show these datasets</a></p>
+    </section>
+  
+  </div>
+
+  <h2 id="datasets">Datasets</h2>
+  <div class="controls">
+    <label>Search<input type="search" id="q" placeholder="population, locus, DOI, file"></label>
+    <label>Collection<select id="fCollection"><option value="">All</option>
+      <option value="us-hla-untrimmed-v1.0.0">Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies</option></select></label>
+    <label>Level<select id="fLevel"><option value="">All</option><option value="detailed">Detailed</option><option value="broad">Broad group</option></select></label>
+    <label>License<select id="fLicense"><option value="">All</option>
+      <option value="CC-BY-NC-ND-4.0">CC-BY-NC-ND-4.0</option></select></label>
+  </div>
+
+  <div class="tablewrap">
+  
+  <table id="tbl">
+    <thead><tr>
+      <th><button data-col="0">Population</button></th>
+      <th><button data-col="1">Level</button></th>
+      <th><button data-col="2">Cohort</button></th>
+      <th><button data-col="3">Haplotypes</button></th>
+      <th><button data-col="4">Loci</button></th>
+      <th><button data-col="5">License</button></th>
+      <th>Details</th>
+    </tr></thead>
+    <tbody>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="aafa african american afa nmdp.us-hla-untrimmed-v1.0.0.aafa.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-aafa-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">AAFA</a></strong><br><span class="muted">African American</span>
+        <br><span class="muted">in AFA</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="675301">675,301</td>
+      <td class="num" data-sort="2995175">2,995,175</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-1">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-1" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-1">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [African American (AAFA)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-1">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/AAFA.freqs.gz/content">Frequency data (46.9 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.AAFA.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>4ec2d3e14da417a2c3c319b11113e8c6a4c9060a4af990df2fb3938242b74e04</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AAFA:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="broad" data-license="CC-BY-NC-ND-4.0"
+        data-text="afa black afa nmdp.us-hla-untrimmed-v1.0.0.afa.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-afa-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">AFA</a></strong><br><span class="muted">Black</span>
+        </td>
+      <td>broad</td>
+      <td class="num" data-sort="910227">910,227</td>
+      <td class="num" data-sort="3915357">3,915,357</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-2">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-2" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-2">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Black (AFA)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-2">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/AFA.freqs.gz/content">Frequency data (61.1 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.AFA.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>3a1d23b140092347dbad41ce2e753c3e4ec2d9fe35e913085e1db6e98bb32288</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AFA:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="afb african afa nmdp.us-hla-untrimmed-v1.0.0.afb.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-afb-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">AFB</a></strong><br><span class="muted">African</span>
+        <br><span class="muted">in AFA</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="64294">64,294</td>
+      <td class="num" data-sort="851309">851,309</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-3">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-3" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-3">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [African (AFB)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-3">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/AFB.freqs.gz/content">Frequency data (12.7 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.AFB.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>a96d24c153c4a901983cb74ff56ef2f732c4b49ecd5e354eba3d1c5b08b433ee</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AFB:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="aindi south asian api nmdp.us-hla-untrimmed-v1.0.0.aindi.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-aindi-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">AINDI</a></strong><br><span class="muted">South Asian</span>
+        <br><span class="muted">in API</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="344231">344,231</td>
+      <td class="num" data-sort="1715154">1,715,154</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-4">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-4" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-4">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [South Asian (AINDI)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-4">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/AINDI.freqs.gz/content">Frequency data (24.7 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.AINDI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>b31c49a7d29f49f3049fecb247346aa928bd027c40b4ce3b009553cd477d33c2</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AINDI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="aisc native south or central american nam nmdp.us-hla-untrimmed-v1.0.0.aisc.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-aisc-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">AISC</a></strong><br><span class="muted">Native South or Central American</span>
+        <br><span class="muted">in NAM</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="10304">10,304</td>
+      <td class="num" data-sort="97386">97,386</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-5">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-5" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-5">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native South or Central American (AISC)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-5">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/AISC.freqs.gz/content">Frequency data (1.3 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.AISC.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>ff5f29114428119360280b39c86fc8453e9f3a765c42d32b1c1a29fb5e3f5273</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AISC:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="alanam native alaskan nam nmdp.us-hla-untrimmed-v1.0.0.alanam.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-alanam-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">ALANAM</a></strong><br><span class="muted">Native Alaskan</span>
+        <br><span class="muted">in NAM</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="5025">5,025</td>
+      <td class="num" data-sort="25208">25,208</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-6">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-6" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-6">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native Alaskan (ALANAM)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-6">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/ALANAM.freqs.gz/content">Frequency data (297.4 KB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.ALANAM.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>7a1b926469aaf95b80a57919acb7de5a7eb4983336a936e4ca29bba3ba2732ce</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:ALANAM:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="amind native north american nam nmdp.us-hla-untrimmed-v1.0.0.amind.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-amind-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">AMIND</a></strong><br><span class="muted">Native North American</span>
+        <br><span class="muted">in NAM</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="51968">51,968</td>
+      <td class="num" data-sort="385168">385,168</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-7">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-7" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-7">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native North American (AMIND)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-7">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/AMIND.freqs.gz/content">Frequency data (5.6 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.AMIND.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>58f987abe569da1e3d9de060ba8fe10b322e98a9025121672ad8667867af0473</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AMIND:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="broad" data-license="CC-BY-NC-ND-4.0"
+        data-text="api asian or pacific islander api nmdp.us-hla-untrimmed-v1.0.0.api.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-api-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">API</a></strong><br><span class="muted">Asian or Pacific Islander</span>
+        </td>
+      <td>broad</td>
+      <td class="num" data-sort="1060005">1,060,005</td>
+      <td class="num" data-sort="4263252">4,263,252</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-8">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-8" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-8">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Asian or Pacific Islander (API)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-8">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/API.freqs.gz/content">Frequency data (61.5 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.API.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>0ce9cd86caf169e93cb0657633738c43d992873941a2e4e84a717c03b436345f</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:API:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="carb black caribbean afa nmdp.us-hla-untrimmed-v1.0.0.carb.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-carb-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">CARB</a></strong><br><span class="muted">Black Caribbean</span>
+        <br><span class="muted">in AFA</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="60960">60,960</td>
+      <td class="num" data-sort="707438">707,438</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-9">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-9" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-9">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Black Caribbean (CARB)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-9">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/CARB.freqs.gz/content">Frequency data (10.6 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.CARB.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>e0f3eac6b05abdbf503656257a3e7a595834563fb6f460ed7005d4b61f255d36</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:CARB:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="carhis hispanic caribbean his nmdp.us-hla-untrimmed-v1.0.0.carhis.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-carhis-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">CARHIS</a></strong><br><span class="muted">Hispanic Caribbean</span>
+        <br><span class="muted">in HIS</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="170075">170,075</td>
+      <td class="num" data-sort="1114953">1,114,953</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-10">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-10" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-10">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Hispanic Caribbean (CARHIS)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-10">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/CARHIS.freqs.gz/content">Frequency data (17.3 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.CARHIS.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>5f62f6f1af4f3a7e80b98f2c2c40c91b517842073c20ff8dceb2cf5835de27db</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:CARHIS:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="caribi native caribbean nam nmdp.us-hla-untrimmed-v1.0.0.caribi.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-caribi-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">CARIBI</a></strong><br><span class="muted">Native Caribbean</span>
+        <br><span class="muted">in NAM</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="36551">36,551</td>
+      <td class="num" data-sort="243677">243,677</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-11">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-11" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-11">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native Caribbean (CARIBI)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-11">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/CARIBI.freqs.gz/content">Frequency data (3.6 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.CARIBI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>d8e4edf45c9776fe41eca2dc672c680b5539aa7309a59b80ccfad4ea2807a21e</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:CARIBI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="broad" data-license="CC-BY-NC-ND-4.0"
+        data-text="cau white cau nmdp.us-hla-untrimmed-v1.0.0.cau.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-cau-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">CAU</a></strong><br><span class="muted">White</span>
+        </td>
+      <td>broad</td>
+      <td class="num" data-sort="6145749">6,145,749</td>
+      <td class="num" data-sort="5335943">5,335,943</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-12">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-12" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-12">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [White (CAU)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-12">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/CAU.freqs.gz/content">Frequency data (80.6 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.CAU.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>ccb9e7554932d110780dbc2b93c5a94274a6bf47d1940779ee2fd88767f2da6e</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:CAU:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="eurcau white european cau nmdp.us-hla-untrimmed-v1.0.0.eurcau.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-eurcau-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">EURCAU</a></strong><br><span class="muted">White European</span>
+        <br><span class="muted">in CAU</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="3054512">3,054,512</td>
+      <td class="num" data-sort="4188436">4,188,436</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-13">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-13" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-13">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [White European (EURCAU)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-13">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/EURCAU.freqs.gz/content">Frequency data (59.3 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.EURCAU.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>8b6e05d84d4e2cbdb9e85e46085d783911a4def8d16c7b5bdd992338dd6c319b</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:EURCAU:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="filii filipino api nmdp.us-hla-untrimmed-v1.0.0.filii.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-filii-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">FILII</a></strong><br><span class="muted">Filipino</span>
+        <br><span class="muted">in API</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="93484">93,484</td>
+      <td class="num" data-sort="511543">511,543</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-14">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-14" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-14">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Filipino (FILII)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-14">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/FILII.freqs.gz/content">Frequency data (7.0 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.FILII.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>880827452123026425f9ecaa2f9969cd6d7ae3645ee792e983f425ad31545386</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:FILII:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="hawi hawaiian or pacific islander api nmdp.us-hla-untrimmed-v1.0.0.hawi.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-hawi-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">HAWI</a></strong><br><span class="muted">Hawaiian or Pacific Islander</span>
+        <br><span class="muted">in API</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="21051">21,051</td>
+      <td class="num" data-sort="145502">145,502</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-15">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-15" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-15">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Hawaiian or Pacific Islander (HAWI)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-15">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/HAWI.freqs.gz/content">Frequency data (2.0 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.HAWI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>6658a018cba6d9c2932d216aea6398eb9e046b0664211e93fd82c74c638d75a5</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:HAWI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="broad" data-license="CC-BY-NC-ND-4.0"
+        data-text="his hispanic his nmdp.us-hla-untrimmed-v1.0.0.his.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-his-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">HIS</a></strong><br><span class="muted">Hispanic</span>
+        </td>
+      <td>broad</td>
+      <td class="num" data-sort="1439993">1,439,993</td>
+      <td class="num" data-sort="5368793">5,368,793</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-16">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-16" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-16">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Hispanic (HIS)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-16">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/HIS.freqs.gz/content">Frequency data (79.1 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.HIS.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>28de5d04881a96dce2fc7a47ba19170cd2c10336f4cb634aa5635f6cc07e4d6c</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:HIS:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="japi japanese api nmdp.us-hla-untrimmed-v1.0.0.japi.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-japi-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">JAPI</a></strong><br><span class="muted">Japanese</span>
+        <br><span class="muted">in API</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="36257">36,257</td>
+      <td class="num" data-sort="152963">152,963</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-17">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-17" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-17">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Japanese (JAPI)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-17">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/JAPI.freqs.gz/content">Frequency data (2.3 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.JAPI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>8f813ef1b121edfa15c8ce98d68d8d33387ef6d1fb254ebee0d9727cf9b1ccbf</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:JAPI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="kori korean api nmdp.us-hla-untrimmed-v1.0.0.kori.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-kori-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">KORI</a></strong><br><span class="muted">Korean</span>
+        <br><span class="muted">in API</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="125879">125,879</td>
+      <td class="num" data-sort="460461">460,461</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-18">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-18" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-18">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Korean (KORI)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-18">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/KORI.freqs.gz/content">Frequency data (6.9 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.KORI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>ef6181edd1f073652c9d28b2acc07b36bb858f9166323a54d1884a08483c18a9</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:KORI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="menafc middle eastern or north african cau nmdp.us-hla-untrimmed-v1.0.0.menafc.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-menafc-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">MENAFC</a></strong><br><span class="muted">Middle Eastern or North African</span>
+        <br><span class="muted">in CAU</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="179594">179,594</td>
+      <td class="num" data-sort="1436144">1,436,144</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-19">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-19" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-19">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Middle Eastern or North African (MENAFC)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-19">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/MENAFC.freqs.gz/content">Frequency data (20.7 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.MENAFC.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>e867ffbe1a65da94f05a7b2157a872344161f47207a0ecffa34b40e9b722f42f</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:MENAFC:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="mswhis mexican his nmdp.us-hla-untrimmed-v1.0.0.mswhis.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-mswhis-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">MSWHIS</a></strong><br><span class="muted">Mexican</span>
+        <br><span class="muted">in HIS</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="431605">431,605</td>
+      <td class="num" data-sort="2695472">2,695,472</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-20">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-20" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-20">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Mexican (MSWHIS)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-20">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/MSWHIS.freqs.gz/content">Frequency data (38.3 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.MSWHIS.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>eccf76e9a268aaea8d8ee95f5d4bca96a80d8298cb8bf66787ab8343cf653ac3</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:MSWHIS:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="broad" data-license="CC-BY-NC-ND-4.0"
+        data-text="nam native american nam nmdp.us-hla-untrimmed-v1.0.0.nam.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-nam-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">NAM</a></strong><br><span class="muted">Native American</span>
+        </td>
+      <td>broad</td>
+      <td class="num" data-sort="115108">115,108</td>
+      <td class="num" data-sort="1121147">1,121,147</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-21">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-21" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-21">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native American (NAM)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-21">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/NAM.freqs.gz/content">Frequency data (16.3 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.NAM.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>c95ecc785f3f3c35b28e67887496bbb6482883929ed402964c82244a7468a4e2</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:NAM:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="nchi chinese api nmdp.us-hla-untrimmed-v1.0.0.nchi.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-nchi-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">NCHI</a></strong><br><span class="muted">Chinese</span>
+        <br><span class="muted">in API</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="184972">184,972</td>
+      <td class="num" data-sort="1173785">1,173,785</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-22">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-22" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-22">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Chinese (NCHI)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-22">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/NCHI.freqs.gz/content">Frequency data (16.4 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.NCHI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>f30711caa74aa2bbea4463fa6dd56676bfea1b428329fa3e1326d5cfe87a186c</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:NCHI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="scahis hispanic south or central american his nmdp.us-hla-untrimmed-v1.0.0.scahis.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-scahis-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">SCAHIS</a></strong><br><span class="muted">Hispanic South or Central American</span>
+        <br><span class="muted">in HIS</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="249848">249,848</td>
+      <td class="num" data-sort="2363773">2,363,773</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-23">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-23" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-23">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Hispanic South or Central American (SCAHIS)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-23">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/SCAHIS.freqs.gz/content">Frequency data (34.4 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.SCAHIS.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>40425725b0f6537692fe69144dde6574c52344731507b7bb7462c0cab3501196</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:SCAHIS:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="scamb black south or central american afa nmdp.us-hla-untrimmed-v1.0.0.scamb.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-scamb-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">SCAMB</a></strong><br><span class="muted">Black South or Central American</span>
+        <br><span class="muted">in AFA</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="7546">7,546</td>
+      <td class="num" data-sort="80537">80,537</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-24">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-24" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-24">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Black South or Central American (SCAMB)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-24">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/SCAMB.freqs.gz/content">Frequency data (1.2 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.SCAMB.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>1ab9686cba2f7889064ac8f13df296fe783c8a75d4be6760a155cb4a1b7f8996</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:SCAMB:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="scseai southeast asian api nmdp.us-hla-untrimmed-v1.0.0.scseai.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-scseai-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">SCSEAI</a></strong><br><span class="muted">Southeast Asian</span>
+        <br><span class="muted">in API</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="56185">56,185</td>
+      <td class="num" data-sort="703582">703,582</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-25">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-25" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-25">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Southeast Asian (SCSEAI)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-25">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/SCSEAI.freqs.gz/content">Frequency data (9.9 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.SCSEAI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>222b5b2bb55069996b647e560964ad91956c7e0a15fc055441331c0ea8b77867</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:SCSEAI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    
+    <tr class="row" data-collection="us-hla-untrimmed-v1.0.0" data-level="detailed" data-license="CC-BY-NC-ND-4.0"
+        data-text="viet vietnamese api nmdp.us-hla-untrimmed-v1.0.0.viet.a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.hfx a c b drbx drb1 dqa1 dqb1 dpa1 dpb1 10.5281/zenodo.25205224 10.1016/j.humimm.2026.111792 expectation-maximization (em) registry (nmdp - national marrow donor program)">
+      <td><strong><a href="datasets/nmdp-us-hla-untrimmed-v1-0-0-viet-a-c-b-drbx-drb1-dqa1-dqb1-dpa1-dpb1.html">VIET</a></strong><br><span class="muted">Vietnamese</span>
+        <br><span class="muted">in API</span></td>
+      <td>detailed</td>
+      <td class="num" data-sort="84040">84,040</td>
+      <td class="num" data-sort="456732">456,732</td>
+      <td>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</td>
+      <td><span class="badge lic">CC-BY-NC-ND-4.0</span></td>
+      <td><button class="btn toggle" aria-expanded="false" aria-controls="det-26">Details</button></td>
+    </tr>
+    <tr class="detail" id="det-26" hidden><td colspan="7">
+      <div class="grid">
+        <div>
+          <h4>License and attribution</h4>
+          <dl>
+            <dt>Data license</dt>
+            <dd><span class="badge lic">CC-BY-NC-ND-4.0</span>
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a>
+              <br>Creative Commons Attribution Non Commercial No Derivatives 4.0 International</dd>
+            <dt>Restrictions</dt><dd>NonCommercial: commercial use is restricted; NoDerivatives: adapted versions may not be shared. Publicly available under CC-BY-NC-ND-4.0, not unrestricted open data.</dd>
+            
+            <dt>Rights statement</dt><dd>Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/</dd>
+            <dt>Metadata license</dt><dd>not stated</dd>
+            <dt>Access rights</dt><dd>not stated</dd>
+            <dt>Attribution</dt><dd>NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h4>Cite</h4>
+          
+          <div class="cite" id="cite-26">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Vietnamese (VIET)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+          <button class="btn copy" data-target="cite-26">Copy citation</button>
+          
+          <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          
+          <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/VIET.freqs.gz/content">Frequency data (6.5 MB)</a>
+          <a class="btn" href="hfx/nmdp.us-hla-untrimmed-v1.0.0.VIET.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+          <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+          <a class="btn" href="https://doi.org/10.1016/j.humimm.2026.111792">Paper DOI</a>
+          
+          <p class="muted">SHA-256 <code>f394bf0bef6603cc247802dd38a4fe797f48209e373980613a0d98f28a6a17e4</code></p>
+        </div>
+        <div>
+          <h4>Description</h4>
+          <dl>
+            <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+            <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+            <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+            <dt>Species</dt><dd>Homo sapiens</dd>
+            <dt>Trimmed</dt><dd>no</dd>
+            <dt>HFX schema</dt><dd>0.1.1</dd>
+            <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:VIET:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+            <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+          </dl>
+        </div>
+      </div>
+    </td></tr>
+    
+    </tbody>
+  </table>
+  <p class="muted" style="padding:0 12px">Showing <span id="count">26</span> of 26 datasets</p>
+  
+  </div>
+
+  <footer>Generated 2026-12-15 09:41 from the HFX files and catalog sidecars in <a href="https://github.com/societyforimmunepolymorphism/phycus">phycus</a>. Machine-readable: <a href="catalog.json">catalog.json</a>.</footer>
+</main>
+
+<script>
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('tr.row'));
+  var q = document.getElementById('q'), fc = document.getElementById('fCollection'),
+      fl = document.getElementById('fLevel'), fi = document.getElementById('fLicense');
+  function apply() {
+    var text = q.value.trim().toLowerCase(), n = 0;
+    rows.forEach(function (r) {
+      var ok = (!text || r.dataset.text.indexOf(text) >= 0) && (!fc.value || r.dataset.collection === fc.value) &&
+               (!fl.value || r.dataset.level === fl.value) && (!fi.value || r.dataset.license === fi.value);
+      r.classList.toggle('hidden', !ok);
+      if (ok) n++; else r.nextElementSibling.hidden = true;
+    });
+    var c = document.getElementById('count'); if (c) c.textContent = n;
+  }
+  [q, fc, fl, fi].forEach(function (e) { e.addEventListener('input', apply); });
+  document.querySelectorAll('.show-collection').forEach(function (a) {
+    a.addEventListener('click', function () { fc.value = a.dataset.collection; apply(); });
+  });
+  document.querySelectorAll('.toggle').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = document.getElementById(b.getAttribute('aria-controls')), open = d.hidden;
+      d.hidden = !open; b.setAttribute('aria-expanded', open);
+    });
+  });
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.dataset.target).textContent.trim();
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; });
+    });
+  });
+  var asc = {};
+  document.querySelectorAll('th button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = +b.dataset.col, dir = asc[i] = !asc[i], body = document.querySelector('#tbl tbody');
+      function key(r) { var c = r.children[i]; return c.dataset.sort !== undefined ? +c.dataset.sort : c.textContent.trim().toLowerCase(); }
+      rows.slice().sort(function (a, c) {
+        var x = key(a), y = key(c); return (x < y ? -1 : x > y ? 1 : 0) * (dir ? 1 : -1);
+      }).forEach(function (r) { body.appendChild(r); body.appendChild(r.nextElementSibling); });
+    });
+  });
+})();
+</script>
+
+<div class="dp-picker" role="region" aria-label="Design picker">
+  <label for="dp-select">Design</label>
+  <select id="dp-select" onchange="location.href=this.value"><option value="index.html">SIP style (current main, #26)</option><option value="index-banyan.html">Banyan</option><option value="index-ripe-fig.html">Ripe Fig</option><option value="index-canopy.html">Canopy</option><option value="index-night-forest.html">Night Forest</option><option value="index-herbarium.html" selected>Herbarium</option><option value="index-aerial-roots.html">Aerial Roots</option><option value="index-fig-wasp.html">Fig &amp; Wasp</option><option value="index-terracotta-sycamore.html">Sycamore Fig</option><option value="index-strangler-network.html">Strangler Network</option><option value="index-high-contrast-ink.html">Ink &amp; Leaf</option></select>
+  <noscript><span class="dp-links"><a href="index.html">SIP style (current main, #26)</a> · <a href="index-banyan.html">Banyan</a> · <a href="index-ripe-fig.html">Ripe Fig</a> · <a href="index-canopy.html">Canopy</a> · <a href="index-night-forest.html">Night Forest</a> · <a href="index-herbarium.html">Herbarium</a> · <a href="index-aerial-roots.html">Aerial Roots</a> · <a href="index-fig-wasp.html">Fig &amp; Wasp</a> · <a href="index-terracotta-sycamore.html">Sycamore Fig</a> · <a href="index-strangler-network.html">Strangler Network</a> · <a href="index-high-contrast-ink.html">Ink &amp; Leaf</a></span></noscript>
+</div>
+<style>
+  .dp-picker { position:fixed; right:16px; bottom:16px; z-index:2147483000; display:flex; align-items:center; gap:8px;
+    background:#ffffff; color:#1a1a1a; border:1px solid #9a9a9a; border-radius:10px; padding:8px 10px;
+    box-shadow:0 4px 16px rgba(0,0,0,.25); font:600 13px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+  .dp-picker label { color:#1a1a1a; }
+  .dp-picker select { font:inherit; font-weight:500; color:#1a1a1a; background:#fff; border:1px solid #767676; border-radius:6px; padding:4px 6px; }
+  .dp-picker select:focus-visible { outline:3px solid #1a5fb4; outline-offset:2px; }
+  .dp-picker a { color:#1a5fb4; }
+  @media print { .dp-picker { display:none !important; } }
+</style>
+</body>
+</html>

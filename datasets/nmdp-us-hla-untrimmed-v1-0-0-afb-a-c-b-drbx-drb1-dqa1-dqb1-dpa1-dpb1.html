@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>African (AFB) - PHYCUS</title>
+<style>
+  :root { --ink:#1f2933; --muted:#616e7c; --line:#d9dee3; --bg:#f6f7f9; --card:#fff; --accent:#3b4cca; --warn-bg:#fff6e0; --warn-line:#e0b34a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
+  a { color:var(--accent); }
+  .wrap { max-width:1280px; margin:0 auto; padding:0 20px 40px; }
+  header.site { background:#23294d; color:#fff; padding:28px 0 24px; }
+  header.site h1 { margin:0 0 4px; font-size:1.9rem; }
+  header.site p { margin:0; opacity:.9; }
+  header.site nav { margin-top:14px; display:flex; gap:18px; flex-wrap:wrap; }
+  header.site a { color:#cdd5ff; }
+  .crumbs { font-size:.9rem; margin:18px 0 0; }
+  h2 { font-size:1.2rem; margin:28px 0 10px; }
+  .lead { font-size:1.1rem; margin:8px 0 12px; max-width:60rem; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  .card h3 { margin:0 0 6px; font-size:1.05rem; }
+  .card dl { display:grid; grid-template-columns:auto 1fr; gap:3px 12px; margin:10px 0 0; font-size:.88rem; }
+  .card dt { color:var(--muted); } .card dd { margin:0; overflow-wrap:anywhere; }
+  .badge { display:inline-block; border-radius:4px; padding:1px 7px; font-size:.8rem; background:#e8eaf6; color:#2c3a9e; margin-right:4px; }
+  .badge.lic { background:#fdecc8; color:#6b4500; } .badge.none { background:#fbdada; color:#8a1c1c; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:0 0 14px; }
+  .stat { margin:0; } .stat dt { color:var(--muted); font-size:.85rem; } .stat dd { margin:0; font-size:1.4rem; font-variant-numeric:tabular-nums; }
+  .tablewrap { background:var(--card); border:1px solid var(--line); border-radius:8px; overflow-x:auto; margin-top:10px; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th, td { padding:7px 12px; text-align:left; border-bottom:1px solid #eceff2; }
+  th { background:#fafbfc; white-space:nowrap; } td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  figure { margin:0; } figcaption { color:var(--muted); font-size:.85rem; }
+  svg.chart { width:100%; max-width:560px; height:auto; display:block; }
+  svg.chart text { font-size:11px; fill:var(--muted); } svg.chart .axis { stroke:var(--line); }
+  svg.chart polyline { fill:none; stroke:var(--accent); stroke-width:2; } svg.chart circle { fill:var(--accent); }
+  .cite { background:#fff; border:1px solid var(--line); border-radius:4px; padding:8px; font-size:.85rem; }
+  .btn { display:inline-block; border:1px solid var(--accent); color:var(--accent); background:#fff; border-radius:4px; padding:3px 9px; font-size:.82rem; cursor:pointer; text-decoration:none; margin:2px 4px 2px 0; }
+  .btn.primary { background:var(--accent); color:#fff; }
+  .btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .muted { color:var(--muted); } code { font-size:.82rem; overflow-wrap:anywhere; }
+  pre.code { background:#fff; border:1px solid var(--line); border-radius:4px; padding:8px; overflow-x:auto; margin:6px 0; }
+  .use h4 { margin:14px 0 4px; font-size:.95rem; } .use h4:first-child { margin-top:0; }
+  footer { color:var(--muted); font-size:.85rem; text-align:center; margin-top:36px; }
+</style>
+</head>
+<body><header class="site"><div class="wrap">
+  <h1>PHYCUS</h1>
+  <p>Public Haplotype Frequency Curation Service: a catalog of HFX haplotype frequency datasets.</p>
+  <nav>
+    <a href="../index.html">All datasets</a>
+    <a href="https://github.com/societyforimmunepolymorphism/phycus">Source code</a>
+    <a href="../catalog.json">catalog.json</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../index.html">Datasets</a> / AFB</p>
+  <h2 style="margin-top:10px">African <span class="muted">(AFB)</span></h2>
+  <p class="lead">Untrimmed nine-locus HLA haplotype frequencies for 64,294 African registry donors: 851,309 haplotypes.</p>
+  <p>
+    <span class="badge lic">CC-BY-NC-ND-4.0</span>
+    <span class="badge">detailed population</span>
+    <span class="muted">in broad group AFA</span>
+    <span class="muted">Collection: Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies 1.0.0</span>
+  </p>
+
+  <div class="cards">
+    <section class="card" aria-labelledby="qc-h">
+      <h3 id="qc-h">Quality control at a glance</h3>
+      
+      <dl class="stats">
+        <div class="stat"><dt>Distinct haplotypes</dt><dd>851,309</dd></div>
+        <div class="stat"><dt>Effective number of haplotypes</dt><dd>15,152</dd></div>
+        <div class="stat"><dt>Sum of frequencies</dt><dd>1.000000</dd></div>
+      </dl>
+      
+      
+      <figure>
+        <svg class="chart" viewBox="0 0 480 240" role="img" aria-labelledby="chart-t chart-d">
+          <title id="chart-t">Cumulative haplotype frequency of the most frequent haplotypes</title>
+          <desc id="chart-d">Share of the total frequency held by the top k haplotypes, for k from 10 to 10,000. Top 10: 3.9%; Top 100: 12.6%; Top 1,000: 34.5%; Top 10,000: 73.4%.</desc>
+          
+          <line class="axis" x1="52" x2="466" y1="200" y2="200"/>
+          <text x="46" y="204" text-anchor="end">0%</text>
+          
+          <line class="axis" x1="52" x2="466" y1="153.5" y2="153.5"/>
+          <text x="46" y="157.5" text-anchor="end">25%</text>
+          
+          <line class="axis" x1="52" x2="466" y1="107.0" y2="107.0"/>
+          <text x="46" y="111.0" text-anchor="end">50%</text>
+          
+          <line class="axis" x1="52" x2="466" y1="60.5" y2="60.5"/>
+          <text x="46" y="64.5" text-anchor="end">75%</text>
+          
+          <line class="axis" x1="52" x2="466" y1="14" y2="14"/>
+          <text x="46" y="18" text-anchor="end">100%</text>
+          
+          <polyline points="52.0,192.8 190.0,176.6 328.0,135.8 466.0,63.5"/>
+          
+          <circle cx="52.0" cy="192.8" r="3.5"/>
+          <text x="52.0" y="216" text-anchor="middle">10</text>
+          
+          <circle cx="190.0" cy="176.6" r="3.5"/>
+          <text x="190.0" y="216" text-anchor="middle">100</text>
+          
+          <circle cx="328.0" cy="135.8" r="3.5"/>
+          <text x="328.0" y="216" text-anchor="middle">1,000</text>
+          
+          <circle cx="466.0" cy="63.5" r="3.5"/>
+          <text x="466.0" y="216" text-anchor="middle">10,000</text>
+          
+          <text x="259.0" y="236" text-anchor="middle">Top k haplotypes (log scale)</text>
+        </svg>
+        <figcaption>Share of the total frequency held by the k most frequent haplotypes.</figcaption>
+      </figure>
+      <div class="tablewrap">
+        <table>
+          <caption class="muted" style="text-align:left;padding:6px 12px">Table version of the chart</caption>
+          <thead><tr><th scope="col" class="num">Top k haplotypes</th><th scope="col" class="num">Cumulative frequency</th></tr></thead>
+          <tbody><tr><td class="num">10</td><td class="num">3.88%</td></tr><tr><td class="num">100</td><td class="num">12.59%</td></tr><tr><td class="num">1,000</td><td class="num">34.51%</td></tr><tr><td class="num">10,000</td><td class="num">73.39%</td></tr></tbody>
+        </table>
+      </div>
+      
+    </section>
+
+    <section class="card" aria-labelledby="desc-h">
+      <h3 id="desc-h">Description</h3>
+      <dl>
+        <dt>Method</dt><dd>Expectation-Maximization (EM)</dd>
+        <dt>Nomenclature</dt><dd>IPD-IMGT/HLA 3.57.0</dd>
+        <dt>Species</dt><dd>Homo sapiens</dd>
+        <dt>Data source</dt><dd>Registry (NMDP - National Marrow Donor Program)</dd>
+        <dt>Trimmed</dt><dd>no</dd>
+        <dt>Loci</dt><dd>A, C, B, DRBX, DRB1, DQA1, DQB1, DPA1, DPB1</dd>
+        <dt>Cohort</dt><dd>64,294</dd>
+        <dt>Haplotypes</dt><dd>851,309</dd>
+        <dt>HFX schema</dt><dd>0.1.1</dd>
+        <dt>hfxID</dt><dd>urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AFB:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1</dd>
+        <dt>Data DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25205224">10.5281/zenodo.25205224</a></dd>
+      </dl>
+    </section>
+
+    <section class="card use" aria-labelledby="use-h">
+      <h3 id="use-h">Cite, download, license, use</h3>
+
+      <h4>Cite</h4>
+      
+      <div class="cite" id="cite">NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [African (AFB)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224</div>
+      <button class="btn copy" data-target="cite">Copy citation</button>
+      
+      <p>Paper: <a href="https://doi.org/10.1016/j.humimm.2026.111792">doi:10.1016/j.humimm.2026.111792</a> (2026)</p>
+
+      <h4>Download</h4>
+      <a class="btn primary" href="https://zenodo.org/api/records/25205224/files/AFB.freqs.gz/content">Frequency data (12.7 MB)</a>
+      <a class="btn" href="../hfx/nmdp.us-hla-untrimmed-v1.0.0.AFB.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx">HFX file</a>
+      <a class="btn" href="https://zenodo.org/records/25205224">Zenodo record</a>
+      
+      <p class="muted">SHA-256 of the frequency data: <code>a96d24c153c4a901983cb74ff56ef2f732c4b49ecd5e354eba3d1c5b08b433ee</code></p>
+
+      <h4>License</h4>
+      <p><span class="badge lic">CC-BY-NC-ND-4.0</span>
+        <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">license text</a></p>
+      <p> You may use the data for non-commercial purposes with attribution, and you may not share modified versions.
+        Attribution: NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research).</p>
+
+      <h4>Use in code</h4>
+      
+      
+      <p class="muted" style="margin:0">Reduce this file to six loci with hfx-tools:</p>
+      <pre class="code"><code id="cmd">hfx-reduce-loci nmdp.us-hla-untrimmed-v1.0.0.AFB.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx --loci A C B DRB1 DQB1 DPB1 -o six-locus.hfx</code></pre>
+      <button class="btn copy" data-target="cmd">Copy command</button>
+      
+    </section>
+  </div>
+
+  <footer>Generated 2026-12-15 09:41 from the HFX files and catalog sidecars in <a href="https://github.com/societyforimmunepolymorphism/phycus">phycus</a>. <a href="../index.html">Back to all datasets</a>.</footer>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.target).textContent.trim();
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; });
+  });
+});
+</script>
+</body>
+</html>

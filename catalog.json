@@ -1,0 +1,2491 @@
+{
+  "format": "phycus-catalog-v1",
+  "generated": "2026-12-15T15:41:23Z",
+  "license_notice": "Each entry carries the license its rights holder chose for the data. The catalog does not relicense any dataset, and a public download is not unrestricted open data. Metadata license, data license and access rights are recorded separately. No catalog-wide license is declared. Read the license text, or ask the rights holder, before reuse; this catalog gives no legal advice.",
+  "communities": [
+    "https://zenodo.org/communities/sip"
+  ],
+  "collections": [
+    {
+      "id": "us-hla-untrimmed-v1.0.0",
+      "title": "Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies",
+      "version": "1.0.0",
+      "producer": "nmdp",
+      "publication_date": "2026-12-14",
+      "trimmed": false,
+      "licenses": [
+        "CC-BY-NC-ND-4.0"
+      ],
+      "data_doi": "10.5281/zenodo.25205224",
+      "concept_doi": "10.5281/zenodo.25205223",
+      "record_url": "https://zenodo.org/records/25205224",
+      "community": "sip",
+      "community_url": "https://zenodo.org/communities/sip",
+      "datasets": 26,
+      "detailed_datasets": 21,
+      "overlapping_datasets": 5,
+      "detailed_cohort_total": 5943682,
+      "detailed_cohort_note": "Sum over detailed populations only; broad groups overlap them and are not added."
+    }
+  ],
+  "datasets": [
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AAFA:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.AAFA.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "AAFA",
+      "population_name": "African American",
+      "populations": [
+        "AAFA"
+      ],
+      "population_level": "detailed",
+      "broad_group": "AFA",
+      "cohort_size": 675301,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 2995175,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AAFA:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/AAFA.freqs.gz/content",
+          "file": "AAFA.freqs.gz",
+          "bytes": 46891022,
+          "sha256": "4ec2d3e14da417a2c3c319b11113e8c6a4c9060a4af990df2fb3938242b74e04",
+          "md5": "3307ad2f3534a5fd6e9d8905d8f6a890"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.AAFA.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [African American (AAFA)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 2995175,
+        "effective_number_of_haplotypes": 19033.7397269931,
+        "frequency_sum": 1.0000002603951879,
+        "max_frequency": 0.011295800225734598,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 2995175,
+        "shannon_entropy_nats": 9.853968458428946,
+        "top_k_cumulative_frequency": {
+          "10": 0.04794296214597415,
+          "100": 0.13617583827282312,
+          "1000": 0.3480611988849687,
+          "10000": 0.7080085339976164
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AFA:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.AFA.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "AFA",
+      "population_name": "Black",
+      "populations": [
+        "AFA"
+      ],
+      "population_level": "broad",
+      "broad_group": "AFA",
+      "cohort_size": 910227,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 3915357,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AFA:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/AFA.freqs.gz/content",
+          "file": "AFA.freqs.gz",
+          "bytes": 61117766,
+          "sha256": "3a1d23b140092347dbad41ce2e753c3e4ec2d9fe35e913085e1db6e98bb32288",
+          "md5": "d5f384b636128801e7eab30df6d5caca"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.AFA.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Black (AFA)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 3915357,
+        "effective_number_of_haplotypes": 22617.676563738445,
+        "frequency_sum": 1.000000236422405,
+        "max_frequency": 0.010825764900104487,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 3915357,
+        "shannon_entropy_nats": 10.02648702837936,
+        "top_k_cumulative_frequency": {
+          "10": 0.045493014165602724,
+          "100": 0.13033106252315665,
+          "1000": 0.3353778454428933,
+          "10000": 0.6824832211425065
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AFB:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.AFB.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "AFB",
+      "population_name": "African",
+      "populations": [
+        "AFB"
+      ],
+      "population_level": "detailed",
+      "broad_group": "AFA",
+      "cohort_size": 64294,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 851309,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AFB:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/AFB.freqs.gz/content",
+          "file": "AFB.freqs.gz",
+          "bytes": 12681647,
+          "sha256": "a96d24c153c4a901983cb74ff56ef2f732c4b49ecd5e354eba3d1c5b08b433ee",
+          "md5": "bd3ad3977dec62c887ce03d64194e514"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.AFB.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [African (AFB)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 851309,
+        "effective_number_of_haplotypes": 15151.547900310205,
+        "frequency_sum": 1.0000000616536269,
+        "max_frequency": 0.010869969919411016,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 851309,
+        "shannon_entropy_nats": 9.625857977355986,
+        "top_k_cumulative_frequency": {
+          "10": 0.03880177118147469,
+          "100": 0.12590433334317283,
+          "1000": 0.34511872094192236,
+          "10000": 0.7338674806969037
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AINDI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.AINDI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "AINDI",
+      "population_name": "South Asian",
+      "populations": [
+        "AINDI"
+      ],
+      "population_level": "detailed",
+      "broad_group": "API",
+      "cohort_size": 344231,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 1715154,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AINDI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/AINDI.freqs.gz/content",
+          "file": "AINDI.freqs.gz",
+          "bytes": 24653951,
+          "sha256": "b31c49a7d29f49f3049fecb247346aa928bd027c40b4ce3b009553cd477d33c2",
+          "md5": "e8e767d6e5bfba3cf70d1cc3672aa1d5"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.AINDI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [South Asian (AINDI)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 1715154,
+        "effective_number_of_haplotypes": 8054.0171265772115,
+        "frequency_sum": 1.0000002198356823,
+        "max_frequency": 0.015511195862844548,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 1715154,
+        "shannon_entropy_nats": 8.993926267877628,
+        "top_k_cumulative_frequency": {
+          "10": 0.07512288502658973,
+          "100": 0.22655714798773324,
+          "1000": 0.4954041785774421,
+          "10000": 0.8183499357920435
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AISC:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.AISC.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "AISC",
+      "population_name": "Native South or Central American",
+      "populations": [
+        "AISC"
+      ],
+      "population_level": "detailed",
+      "broad_group": "NAM",
+      "cohort_size": 10304,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 97386,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AISC:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/AISC.freqs.gz/content",
+          "file": "AISC.freqs.gz",
+          "bytes": 1313294,
+          "sha256": "ff5f29114428119360280b39c86fc8453e9f3a765c42d32b1c1a29fb5e3f5273",
+          "md5": "9035b61e131b967b279114f41c5798b0"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.AISC.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native South or Central American (AISC)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 97386,
+        "effective_number_of_haplotypes": 3246.0607476165515,
+        "frequency_sum": 1.0000000235356996,
+        "max_frequency": 0.02202396664619985,
+        "min_positive_frequency": 5.605193857299268e-45,
+        "records": 97386,
+        "shannon_entropy_nats": 8.085197462507107,
+        "top_k_cumulative_frequency": {
+          "10": 0.10798824016541007,
+          "100": 0.2539839366038673,
+          "1000": 0.5722439252650331,
+          "10000": 0.9813156619170718
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:ALANAM:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.ALANAM.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "ALANAM",
+      "population_name": "Native Alaskan",
+      "populations": [
+        "ALANAM"
+      ],
+      "population_level": "detailed",
+      "broad_group": "NAM",
+      "cohort_size": 5025,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 25208,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:ALANAM:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/ALANAM.freqs.gz/content",
+          "file": "ALANAM.freqs.gz",
+          "bytes": 297395,
+          "sha256": "7a1b926469aaf95b80a57919acb7de5a7eb4983336a936e4ca29bba3ba2732ce",
+          "md5": "c24bde6d84f56bbe97af6004a6b0ea5c"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.ALANAM.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native Alaskan (ALANAM)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 25208,
+        "effective_number_of_haplotypes": 2073.3531732021584,
+        "frequency_sum": 1.0000000174082335,
+        "max_frequency": 0.021625851545936308,
+        "min_positive_frequency": 1.1210387714598537e-44,
+        "records": 25208,
+        "shannon_entropy_nats": 7.636922466087897,
+        "top_k_cumulative_frequency": {
+          "10": 0.11724356428873675,
+          "100": 0.3160641284638267,
+          "1000": 0.6518511880402529,
+          "10000": 0.9992202324540781
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AMIND:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.AMIND.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "AMIND",
+      "population_name": "Native North American",
+      "populations": [
+        "AMIND"
+      ],
+      "population_level": "detailed",
+      "broad_group": "NAM",
+      "cohort_size": 51968,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 385168,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:AMIND:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/AMIND.freqs.gz/content",
+          "file": "AMIND.freqs.gz",
+          "bytes": 5609662,
+          "sha256": "58f987abe569da1e3d9de060ba8fe10b322e98a9025121672ad8667867af0473",
+          "md5": "7ecefab2fa9332ec302fde2a0a6272bd"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.AMIND.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native North American (AMIND)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 385168,
+        "effective_number_of_haplotypes": 3435.1961800926865,
+        "frequency_sum": 1.000000084996032,
+        "max_frequency": 0.02213172779963316,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 385168,
+        "shannon_entropy_nats": 8.141829315134112,
+        "top_k_cumulative_frequency": {
+          "10": 0.11223000503432504,
+          "100": 0.28239533572416387,
+          "1000": 0.6047186080049894,
+          "10000": 0.9341929288782586
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:API:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.API.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "API",
+      "population_name": "Asian or Pacific Islander",
+      "populations": [
+        "API"
+      ],
+      "population_level": "broad",
+      "broad_group": "API",
+      "cohort_size": 1060005,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 4263252,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:API:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/API.freqs.gz/content",
+          "file": "API.freqs.gz",
+          "bytes": 61473231,
+          "sha256": "0ce9cd86caf169e93cb0657633738c43d992873941a2e4e84a717c03b436345f",
+          "md5": "9194a18ca94350d5a56f4a900405d9f0"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.API.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Asian or Pacific Islander (API)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 4263252,
+        "effective_number_of_haplotypes": 12957.49432768246,
+        "frequency_sum": 1.000000184166789,
+        "max_frequency": 0.014969501764235,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 4263252,
+        "shannon_entropy_nats": 9.469429612300498,
+        "top_k_cumulative_frequency": {
+          "10": 0.0696415130235804,
+          "100": 0.20860538358151806,
+          "1000": 0.44435279472050293,
+          "10000": 0.7561460298558303
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:CARB:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.CARB.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "CARB",
+      "population_name": "Black Caribbean",
+      "populations": [
+        "CARB"
+      ],
+      "population_level": "detailed",
+      "broad_group": "AFA",
+      "cohort_size": 60960,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 707438,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:CARB:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/CARB.freqs.gz/content",
+          "file": "CARB.freqs.gz",
+          "bytes": 10588986,
+          "sha256": "e0f3eac6b05abdbf503656257a3e7a595834563fb6f460ed7005d4b61f255d36",
+          "md5": "f5e3d0a2ebbcaa8c822174c23a315bb1"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.CARB.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Black Caribbean (CARB)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 707438,
+        "effective_number_of_haplotypes": 11473.35167857909,
+        "frequency_sum": 1.000000083199832,
+        "max_frequency": 0.01381649348096243,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 707438,
+        "shannon_entropy_nats": 9.347782380042606,
+        "top_k_cumulative_frequency": {
+          "10": 0.047463756521272056,
+          "100": 0.14612460560940685,
+          "1000": 0.38441288704588666,
+          "10000": 0.7859162656873429
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:CARHIS:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.CARHIS.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "CARHIS",
+      "population_name": "Hispanic Caribbean",
+      "populations": [
+        "CARHIS"
+      ],
+      "population_level": "detailed",
+      "broad_group": "HIS",
+      "cohort_size": 170075,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 1114953,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:CARHIS:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/CARHIS.freqs.gz/content",
+          "file": "CARHIS.freqs.gz",
+          "bytes": 17253557,
+          "sha256": "5f62f6f1af4f3a7e80b98f2c2c40c91b517842073c20ff8dceb2cf5835de27db",
+          "md5": "f911cd3c79e1ef4c51a34d1e5b9bf5cd"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.CARHIS.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Hispanic Caribbean (CARHIS)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 1114953,
+        "effective_number_of_haplotypes": 4730.7362923357405,
+        "frequency_sum": 1.0000001701265633,
+        "max_frequency": 0.020415793433241458,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 1114953,
+        "shannon_entropy_nats": 8.461836133713136,
+        "top_k_cumulative_frequency": {
+          "10": 0.08800085166038658,
+          "100": 0.2790708601665077,
+          "1000": 0.5806357352705339,
+          "10000": 0.8768850435996441
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:CARIBI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.CARIBI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "CARIBI",
+      "population_name": "Native Caribbean",
+      "populations": [
+        "CARIBI"
+      ],
+      "population_level": "detailed",
+      "broad_group": "NAM",
+      "cohort_size": 36551,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 243677,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:CARIBI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/CARIBI.freqs.gz/content",
+          "file": "CARIBI.freqs.gz",
+          "bytes": 3557014,
+          "sha256": "d8e4edf45c9776fe41eca2dc672c680b5539aa7309a59b80ccfad4ea2807a21e",
+          "md5": "c21adeff4676aed19c3492eb57f14d79"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.CARIBI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native Caribbean (CARIBI)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 243677,
+        "effective_number_of_haplotypes": 3703.2101207663213,
+        "frequency_sum": 1.0000000469868242,
+        "max_frequency": 0.01634980452391959,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 243677,
+        "shannon_entropy_nats": 8.216955322691918,
+        "top_k_cumulative_frequency": {
+          "10": 0.08779449164084266,
+          "100": 0.289021415118809,
+          "1000": 0.6012488379174161,
+          "10000": 0.9166212620545711
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:CAU:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.CAU.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "CAU",
+      "population_name": "White",
+      "populations": [
+        "CAU"
+      ],
+      "population_level": "broad",
+      "broad_group": "CAU",
+      "cohort_size": 6145749,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 5335943,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:CAU:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/CAU.freqs.gz/content",
+          "file": "CAU.freqs.gz",
+          "bytes": 80640024,
+          "sha256": "ccb9e7554932d110780dbc2b93c5a94274a6bf47d1940779ee2fd88767f2da6e",
+          "md5": "c66a7d8667ab109a83a527bacc390c53"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.CAU.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [White (CAU)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 5335943,
+        "effective_number_of_haplotypes": 7070.687477760885,
+        "frequency_sum": 1.000000065556055,
+        "max_frequency": 0.02431076887296633,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 5335943,
+        "shannon_entropy_nats": 8.863712992884723,
+        "top_k_cumulative_frequency": {
+          "10": 0.12439131279068304,
+          "100": 0.277230823691323,
+          "1000": 0.52572983829958,
+          "10000": 0.8132909220860951
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:EURCAU:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.EURCAU.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "EURCAU",
+      "population_name": "White European",
+      "populations": [
+        "EURCAU"
+      ],
+      "population_level": "detailed",
+      "broad_group": "CAU",
+      "cohort_size": 3054512,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 4188436,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:EURCAU:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/EURCAU.freqs.gz/content",
+          "file": "EURCAU.freqs.gz",
+          "bytes": 59260781,
+          "sha256": "8b6e05d84d4e2cbdb9e85e46085d783911a4def8d16c7b5bdd992338dd6c319b",
+          "md5": "2dfcea52991d43163b6841c0bd12e055"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.EURCAU.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [White European (EURCAU)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 4188436,
+        "effective_number_of_haplotypes": 6404.233082649261,
+        "frequency_sum": 1.0000001233234186,
+        "max_frequency": 0.026253280965459636,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 4188436,
+        "shannon_entropy_nats": 8.764714469870459,
+        "top_k_cumulative_frequency": {
+          "10": 0.1325580471000671,
+          "100": 0.2859829170369288,
+          "1000": 0.5355279603888449,
+          "10000": 0.822003901232252
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:FILII:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.FILII.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "FILII",
+      "population_name": "Filipino",
+      "populations": [
+        "FILII"
+      ],
+      "population_level": "detailed",
+      "broad_group": "API",
+      "cohort_size": 93484,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 511543,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:FILII:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/FILII.freqs.gz/content",
+          "file": "FILII.freqs.gz",
+          "bytes": 7047473,
+          "sha256": "880827452123026425f9ecaa2f9969cd6d7ae3645ee792e983f425ad31545386",
+          "md5": "ad33b0a2bfcd03f9ed65dbe9ffbfe219"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.FILII.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Filipino (FILII)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 511543,
+        "effective_number_of_haplotypes": 1721.339072630712,
+        "frequency_sum": 1.0000001714533993,
+        "max_frequency": 0.031290594843360546,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 511543,
+        "shannon_entropy_nats": 7.450857797509003,
+        "top_k_cumulative_frequency": {
+          "10": 0.1723976464711002,
+          "100": 0.41147324344755964,
+          "1000": 0.7202015200590812,
+          "10000": 0.9505753202662384
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:HAWI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.HAWI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "HAWI",
+      "population_name": "Hawaiian or Pacific Islander",
+      "populations": [
+        "HAWI"
+      ],
+      "population_level": "detailed",
+      "broad_group": "API",
+      "cohort_size": 21051,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 145502,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:HAWI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/HAWI.freqs.gz/content",
+          "file": "HAWI.freqs.gz",
+          "bytes": 2043272,
+          "sha256": "6658a018cba6d9c2932d216aea6398eb9e046b0664211e93fd82c74c638d75a5",
+          "md5": "e04b072258a33279052f7938db159970"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.HAWI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Hawaiian or Pacific Islander (HAWI)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 145502,
+        "effective_number_of_haplotypes": 1521.748731218167,
+        "frequency_sum": 1.0000000007044008,
+        "max_frequency": 0.035500292656968795,
+        "min_positive_frequency": 2.802596928649634e-45,
+        "records": 145502,
+        "shannon_entropy_nats": 7.327615433608723,
+        "top_k_cumulative_frequency": {
+          "10": 0.15635475990296258,
+          "100": 0.40706633654089647,
+          "1000": 0.7342612051639302,
+          "10000": 0.9849361287222856
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:HIS:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.HIS.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "HIS",
+      "population_name": "Hispanic",
+      "populations": [
+        "HIS"
+      ],
+      "population_level": "broad",
+      "broad_group": "HIS",
+      "cohort_size": 1439993,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 5368793,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:HIS:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/HIS.freqs.gz/content",
+          "file": "HIS.freqs.gz",
+          "bytes": 79104160,
+          "sha256": "28de5d04881a96dce2fc7a47ba19170cd2c10336f4cb634aa5635f6cc07e4d6c",
+          "md5": "0436cf982a816481fc8b2bd8f88ac4be"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.HIS.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Hispanic (HIS)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 5368793,
+        "effective_number_of_haplotypes": 13254.696165827849,
+        "frequency_sum": 1.0000002427278338,
+        "max_frequency": 0.00954820373735898,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 5368793,
+        "shannon_entropy_nats": 9.492107196229389,
+        "top_k_cumulative_frequency": {
+          "10": 0.06119717690720443,
+          "100": 0.18724298008230877,
+          "1000": 0.44218463543392234,
+          "10000": 0.7642990629184072
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:JAPI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.JAPI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "JAPI",
+      "population_name": "Japanese",
+      "populations": [
+        "JAPI"
+      ],
+      "population_level": "detailed",
+      "broad_group": "API",
+      "cohort_size": 36257,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 152963,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:JAPI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/JAPI.freqs.gz/content",
+          "file": "JAPI.freqs.gz",
+          "bytes": 2273612,
+          "sha256": "8f813ef1b121edfa15c8ce98d68d8d33387ef6d1fb254ebee0d9727cf9b1ccbf",
+          "md5": "c78b2ef6a866361f94f88dd0e9fc2987"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.JAPI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Japanese (JAPI)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 152963,
+        "effective_number_of_haplotypes": 1469.2566930254027,
+        "frequency_sum": 1.0000000572126198,
+        "max_frequency": 0.05653604595500429,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 152963,
+        "shannon_entropy_nats": 7.292511900885074,
+        "top_k_cumulative_frequency": {
+          "10": 0.18352693971664077,
+          "100": 0.3895711029196929,
+          "1000": 0.7257327259768811,
+          "10000": 0.9894549699530245
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:KORI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.KORI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "KORI",
+      "population_name": "Korean",
+      "populations": [
+        "KORI"
+      ],
+      "population_level": "detailed",
+      "broad_group": "API",
+      "cohort_size": 125879,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 460461,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:KORI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/KORI.freqs.gz/content",
+          "file": "KORI.freqs.gz",
+          "bytes": 6896355,
+          "sha256": "ef6181edd1f073652c9d28b2acc07b36bb858f9166323a54d1884a08483c18a9",
+          "md5": "da3eec205235e2591e8f0c04a789808d"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.KORI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Korean (KORI)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 460461,
+        "effective_number_of_haplotypes": 2502.3172247397038,
+        "frequency_sum": 1.0000001662274558,
+        "max_frequency": 0.026315902236947186,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 460461,
+        "shannon_entropy_nats": 7.824972471454988,
+        "top_k_cumulative_frequency": {
+          "10": 0.13825426212671657,
+          "100": 0.35530304622303055,
+          "1000": 0.6563500869034018,
+          "10000": 0.9386823973853392
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:MENAFC:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.MENAFC.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "MENAFC",
+      "population_name": "Middle Eastern or North African",
+      "populations": [
+        "MENAFC"
+      ],
+      "population_level": "detailed",
+      "broad_group": "CAU",
+      "cohort_size": 179594,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 1436144,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:MENAFC:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/MENAFC.freqs.gz/content",
+          "file": "MENAFC.freqs.gz",
+          "bytes": 20676816,
+          "sha256": "e867ffbe1a65da94f05a7b2157a872344161f47207a0ecffa34b40e9b722f42f",
+          "md5": "b80ff499935b05b22d4bfd677261f9da"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.MENAFC.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Middle Eastern or North African (MENAFC)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 1436144,
+        "effective_number_of_haplotypes": 13307.372898955771,
+        "frequency_sum": 1.0000001001645213,
+        "max_frequency": 0.009882037357424605,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 1436144,
+        "shannon_entropy_nats": 9.496073513917759,
+        "top_k_cumulative_frequency": {
+          "10": 0.054814347455534734,
+          "100": 0.17714718926872342,
+          "1000": 0.40690582508160456,
+          "10000": 0.7457983484407457
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:MSWHIS:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.MSWHIS.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "MSWHIS",
+      "population_name": "Mexican",
+      "populations": [
+        "MSWHIS"
+      ],
+      "population_level": "detailed",
+      "broad_group": "HIS",
+      "cohort_size": 431605,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 2695472,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:MSWHIS:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/MSWHIS.freqs.gz/content",
+          "file": "MSWHIS.freqs.gz",
+          "bytes": 38338049,
+          "sha256": "eccf76e9a268aaea8d8ee95f5d4bca96a80d8298cb8bf66787ab8343cf653ac3",
+          "md5": "62c2b2b39f62827ff2140abb4565dd2a"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.MSWHIS.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Mexican (MSWHIS)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 2695472,
+        "effective_number_of_haplotypes": 7949.230448057532,
+        "frequency_sum": 1.0000002846965483,
+        "max_frequency": 0.010394716219219002,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 2695472,
+        "shannon_entropy_nats": 8.98083040397658,
+        "top_k_cumulative_frequency": {
+          "10": 0.071444654158179,
+          "100": 0.2212138494292291,
+          "1000": 0.5098498610900657,
+          "10000": 0.8260904207503558
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:NAM:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.NAM.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "NAM",
+      "population_name": "Native American",
+      "populations": [
+        "NAM"
+      ],
+      "population_level": "broad",
+      "broad_group": "NAM",
+      "cohort_size": 115108,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 1121147,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:NAM:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/NAM.freqs.gz/content",
+          "file": "NAM.freqs.gz",
+          "bytes": 16264461,
+          "sha256": "c95ecc785f3f3c35b28e67887496bbb6482883929ed402964c82244a7468a4e2",
+          "md5": "a07dde521c25f07be0a140f74ee4cca2"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.NAM.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Native American (NAM)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 1121147,
+        "effective_number_of_haplotypes": 6397.0638759968915,
+        "frequency_sum": 1.0000001778300502,
+        "max_frequency": 0.01731745693791041,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 1121147,
+        "shannon_entropy_nats": 8.763594394705411,
+        "top_k_cumulative_frequency": {
+          "10": 0.09156333848427331,
+          "100": 0.23362293885686158,
+          "1000": 0.5203418940683097,
+          "10000": 0.845570662592022
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:NCHI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.NCHI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "NCHI",
+      "population_name": "Chinese",
+      "populations": [
+        "NCHI"
+      ],
+      "population_level": "detailed",
+      "broad_group": "API",
+      "cohort_size": 184972,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 1173785,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:NCHI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/NCHI.freqs.gz/content",
+          "file": "NCHI.freqs.gz",
+          "bytes": 16354289,
+          "sha256": "f30711caa74aa2bbea4463fa6dd56676bfea1b428329fa3e1326d5cfe87a186c",
+          "md5": "0aa80bae7400175a799dea1138e9bd86"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.NCHI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Chinese (NCHI)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 1173785,
+        "effective_number_of_haplotypes": 4251.264122789265,
+        "frequency_sum": 1.0000002483984942,
+        "max_frequency": 0.026059238248479624,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 1173785,
+        "shannon_entropy_nats": 8.354971658348058,
+        "top_k_cumulative_frequency": {
+          "10": 0.12168755998683795,
+          "100": 0.3117608285183745,
+          "1000": 0.5889752208978861,
+          "10000": 0.8671668160332264
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:SCAHIS:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.SCAHIS.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "SCAHIS",
+      "population_name": "Hispanic South or Central American",
+      "populations": [
+        "SCAHIS"
+      ],
+      "population_level": "detailed",
+      "broad_group": "HIS",
+      "cohort_size": 249848,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 2363773,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:SCAHIS:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/SCAHIS.freqs.gz/content",
+          "file": "SCAHIS.freqs.gz",
+          "bytes": 34366437,
+          "sha256": "40425725b0f6537692fe69144dde6574c52344731507b7bb7462c0cab3501196",
+          "md5": "2eec998169437008dccfdb2407e6db2e"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.SCAHIS.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Hispanic South or Central American (SCAHIS)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 2363773,
+        "effective_number_of_haplotypes": 12296.844872833422,
+        "frequency_sum": 1.000000254219578,
+        "max_frequency": 0.008197015584094322,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 2363773,
+        "shannon_entropy_nats": 9.417097994051275,
+        "top_k_cumulative_frequency": {
+          "10": 0.05359947756571904,
+          "100": 0.17660728435385997,
+          "1000": 0.4250838028999951,
+          "10000": 0.7693848176658168
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:SCAMB:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.SCAMB.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "SCAMB",
+      "population_name": "Black South or Central American",
+      "populations": [
+        "SCAMB"
+      ],
+      "population_level": "detailed",
+      "broad_group": "AFA",
+      "cohort_size": 7546,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 80537,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:SCAMB:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/SCAMB.freqs.gz/content",
+          "file": "SCAMB.freqs.gz",
+          "bytes": 1158250,
+          "sha256": "1ab9686cba2f7889064ac8f13df296fe783c8a75d4be6760a155cb4a1b7f8996",
+          "md5": "65e7bdbec323309e0145324d519e58b1"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.SCAMB.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Black South or Central American (SCAMB)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 80537,
+        "effective_number_of_haplotypes": 5165.051288440084,
+        "frequency_sum": 1.000000021663731,
+        "max_frequency": 0.010016608573120218,
+        "min_positive_frequency": 7.006492321624085e-45,
+        "records": 80537,
+        "shannon_entropy_nats": 8.549670311502517,
+        "top_k_cumulative_frequency": {
+          "10": 0.05015212228793786,
+          "100": 0.16263277081773972,
+          "1000": 0.4799640857353585,
+          "10000": 0.9686329254249407
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:SCSEAI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.SCSEAI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "SCSEAI",
+      "population_name": "Southeast Asian",
+      "populations": [
+        "SCSEAI"
+      ],
+      "population_level": "detailed",
+      "broad_group": "API",
+      "cohort_size": 56185,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 703582,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:SCSEAI:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/SCSEAI.freqs.gz/content",
+          "file": "SCSEAI.freqs.gz",
+          "bytes": 9915174,
+          "sha256": "222b5b2bb55069996b647e560964ad91956c7e0a15fc055441331c0ea8b77867",
+          "md5": "09addcc6e5fb9f37e08b6880a5835ff5"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.SCSEAI.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Southeast Asian (SCSEAI)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 703582,
+        "effective_number_of_haplotypes": 7545.4498872875765,
+        "frequency_sum": 1.0000000436082173,
+        "max_frequency": 0.01392100522595643,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 703582,
+        "shannon_entropy_nats": 8.928699996632744,
+        "top_k_cumulative_frequency": {
+          "10": 0.07552431179976472,
+          "100": 0.20891706534902404,
+          "1000": 0.4709310366361862,
+          "10000": 0.8273149200913521
+        }
+      }
+    },
+    {
+      "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:VIET:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+      "collection": "us-hla-untrimmed-v1.0.0",
+      "hfx_file": "nmdp.us-hla-untrimmed-v1.0.0.VIET.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+      "population": "VIET",
+      "population_name": "Vietnamese",
+      "populations": [
+        "VIET"
+      ],
+      "population_level": "detailed",
+      "broad_group": "API",
+      "cohort_size": 84040,
+      "species": "Homo sapiens",
+      "loci": [
+        "A",
+        "C",
+        "B",
+        "DRBX",
+        "DRB1",
+        "DQA1",
+        "DQB1",
+        "DPA1",
+        "DPB1"
+      ],
+      "method": "Expectation-Maximization (EM)",
+      "data_source": "Registry (NMDP - National Marrow Donor Program)",
+      "nomenclature": "IPD-IMGT/HLA 3.57.0",
+      "schema_version": "0.1.1",
+      "trimmed": false,
+      "haplotypes": 456732,
+      "identifiers": {
+        "hfx_id": "urn:hfx:nmdp:us-hla-untrimmed-v1.0.0:VIET:A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+        "data_doi": "10.5281/zenodo.25205224",
+        "concept_doi": "10.5281/zenodo.25205223",
+        "publication_doi": "10.1016/j.humimm.2026.111792"
+      },
+      "producer": {
+        "name": "Martin Maiers",
+        "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "email": "mmaiers@nmdp.org",
+        "doi": "10.1016/j.humimm.2026.111792",
+        "publication_year": "2026"
+      },
+      "license": {
+        "data": {
+          "identifier": "CC-BY-NC-ND-4.0",
+          "category": "restricted",
+          "summary": "Non-commercial use with attribution. Do not share modified versions.",
+          "spdx_url": "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html",
+          "status": "listed",
+          "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+          "description": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "non_commercial": true,
+          "no_derivatives": true,
+          "share_alike": false,
+          "restrictions": [
+            "NonCommercial: commercial use is restricted",
+            "NoDerivatives: adapted versions may not be shared"
+          ]
+        },
+        "metadata": null,
+        "access_rights": null,
+        "attribution": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+        "derived_from": null
+      },
+      "downloads": {
+        "frequency_data": {
+          "url": "https://zenodo.org/api/records/25205224/files/VIET.freqs.gz/content",
+          "file": "VIET.freqs.gz",
+          "bytes": 6530492,
+          "sha256": "f394bf0bef6603cc247802dd38a4fe797f48209e373980613a0d98f28a6a17e4",
+          "md5": "4ed43fc4c04190826900f0b4f2c7a376"
+        },
+        "hfx_url": "hfx/nmdp.us-hla-untrimmed-v1.0.0.VIET.A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1.hfx",
+        "zenodo_record": "https://zenodo.org/records/25205224"
+      },
+      "citation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research) (2026). Classical HLA Allele and Haplotype Frequency Estimates in US Populations: Untrimmed Nine-Locus Haplotype Frequencies [Vietnamese (VIET)]. Version 1.0.0. [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25205224",
+      "qc": {
+        "distinct_haplotypes": 456732,
+        "effective_number_of_haplotypes": 2264.737490019887,
+        "frequency_sum": 1.0000000949422603,
+        "max_frequency": 0.02829601759348912,
+        "min_positive_frequency": 1.401298464324817e-45,
+        "records": 456732,
+        "shannon_entropy_nats": 7.725214132754425,
+        "top_k_cumulative_frequency": {
+          "10": 0.15790254169999937,
+          "100": 0.378822862231749,
+          "1000": 0.6703260224538354,
+          "10000": 0.9342166168405768
+        }
+      }
+    }
+  ],
+  "statistics": {
+    "datasets": 26,
+    "collections": 1,
+    "datasets_by_license": {
+      "CC-BY-NC-ND-4.0": 26
+    },
+    "datasets_by_license_category": {
+      "open": 0,
+      "restricted": 26,
+      "other": 0,
+      "unknown": 0
+    }
+  },
+  "warnings": []
+}
