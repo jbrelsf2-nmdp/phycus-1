@@ -1,0 +1,133 @@
+name: Test every fork branch
+
+# Fork-only workflow (jbrelsf2-nmdp). Tests every branch of this fork without adding files to
+# the branches themselves: it lists the branches, then checks each one out in its own job.
+# It is inert in any other repository (the jobs are skipped), so it is safe if it ever lands
+# upstream. No secrets are used and nothing is deployed.
+#
+# Per branch: ruff, pytest, site build (and every design if the branch has --design-picker),
+# the submission intake check if the branch has phycus/intake.py, and a YAML parse of every
+# workflow file. The built site is uploaded as an artifact named site-<branch>.
+
+on:
+  workflow_dispatch:
+    inputs:
+      branches:
+        description: "Space-separated branches to test (empty = all branches)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "23 6 * * *"
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-branch-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Used when a branch's pages.yml does not pin hfx-tools.
+  HFX_TOOLS_DEFAULT: "hfx-tools @ git+https://github.com/societyforimmunepolymorphism/hfx-tools@2057228a27e1b63f1901bcebd0807e925699a601"
+
+jobs:
+  list:
+    if: github.repository_owner == 'jbrelsf2-nmdp'
+    runs-on: ubuntu-latest
+    outputs:
+      branches: ${{ steps.list.outputs.branches }}
+    steps:
+      - id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED: ${{ inputs.branches }}
+        run: |
+          if [ -n "$REQUESTED" ]; then
+            names=$(printf '%s\n' $REQUESTED)
+          else
+            names=$(gh api "repos/$GITHUB_REPOSITORY/branches?per_page=100" --paginate --jq '.[].name')
+          fi
+          json=$(printf '%s\n' "$names" | sed '/^$/d' | jq -R . | jq -cs .)
+          echo "Branches: $json"
+          echo "branches=$json" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: list
+    if: github.repository_owner == 'jbrelsf2-nmdp' && needs.list.outputs.branches != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: ${{ fromJSON(needs.list.outputs.branches) }}
+    name: ${{ matrix.branch }}
+    steps:
+      - name: Check out ${{ matrix.branch }}
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.branch }}
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Choose hfx-tools pin
+        run: |
+          pin=$(grep -ohE 'hfx-tools @ git\+https://github.com/societyforimmunepolymorphism/hfx-tools@[0-9a-f]{40}' .github/workflows/pages.yml 2>/dev/null | head -1 || true)
+          echo "HFX_TOOLS=${pin:-$HFX_TOOLS_DEFAULT}" >> "$GITHUB_ENV"
+          echo "Using: ${pin:-$HFX_TOOLS_DEFAULT}"
+
+      - name: Lint (ruff)
+        run: uv tool run --from "ruff>=0.11.11" ruff check .
+
+      - name: Tests (pytest)
+        run: |
+          if [ -d tests ]; then
+            uv run --no-project --python 3.13 --with "jinja2>=3,<4" --with "$HFX_TOOLS" --with pytest python -m pytest -q
+          else
+            echo "No tests/ directory"
+          fi
+
+      - name: Build site
+        run: |
+          args="--submission-dir submission --output-dir _site"
+          if grep -q -- "--design-picker" phycus/cli.py 2>/dev/null; then args="$args --design-picker"; fi
+          uv run --no-project --python 3.13 --with "jinja2>=3,<4" --with "$HFX_TOOLS" python -m phycus.cli $args
+          test -s _site/index.html
+          test -s _site/catalog.json
+          n=$(python3 -c 'import json;print(len(json.load(open("_site/catalog.json"))["datasets"]))')
+          echo "datasets in catalog.json: $n"
+          for f in _site/index*.html; do
+            rows=$(grep -c 'class="row"' "$f" || true)
+            echo "$f: $rows rows"
+            if [ "$rows" != "$n" ]; then echo "::error file=$f::expected $n rows, found $rows"; exit 1; fi
+            if grep -qE '\{\{|\{%' "$f"; then echo "::error file=$f::unrendered template tags"; exit 1; fi
+          done
+
+      - name: Intake check
+        if: hashFiles('phycus/intake.py') != ''
+        run: uv run --no-project --python 3.13 --with "jinja2>=3,<4" --with "$HFX_TOOLS" python -m phycus.intake --all
+
+      - name: Workflow files parse
+        run: |
+          uv run --no-project --python 3.13 --with pyyaml python - <<'EOF'
+          import glob, yaml
+          files = glob.glob(".github/workflows/*.y*ml")
+          for f in files:
+              yaml.safe_load(open(f))
+              print("ok", f)
+          print(len(files), "workflow file(s) parsed")
+          EOF
+
+      - name: Artifact name
+        env:
+          BRANCH: ${{ matrix.branch }}
+        run: echo "ARTIFACT=site-$(printf '%s' "$BRANCH" | tr -c 'A-Za-z0-9._-' '-')" >> "$GITHUB_ENV"
+
+      - name: Upload built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT }}
+          path: _site
+          retention-days: 7
