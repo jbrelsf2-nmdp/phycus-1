@@ -57,6 +57,6 @@ All text pairs exceed 4.5:1 (AA), and most exceed 7:1 (AAA).
 ## Behaviour and accessibility
 - All Jinja data, filters, sorting, detail toggles and the copy button are unchanged.
 - Skip link to the datasets table; visible 3px focus ring on every control; 44px-high form controls.
-- Responsive: 3-column intro collapses to one column at 900px; stats go 2x2 and filters stack at 640px, verified down to 375px by layout (table scrolls horizontally inside its container).
+- Responsive: 3-column intro collapses to one column at 900px; stats go 2x2 and filters stack at 640px, designed for 375px (the table scrolls horizontally inside its container). Not checked in a rendered browser, because browser use was not allowed.
 - Print: dark header becomes white, controls and motif are hidden, link URLs are printed after links, rows do not split across pages.
 - `prefers-reduced-motion` respected (no animation is used otherwise).
