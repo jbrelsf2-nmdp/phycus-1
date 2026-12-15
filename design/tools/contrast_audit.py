@@ -48,7 +48,8 @@ def parse_hex(s: str) -> tuple[int, int, int]:
 
 
 def to_hex(rgb) -> str:
-    return "#%02x%02x%02x" % tuple(int(round(v)) for v in rgb)
+    r, g, b = (round(v) for v in rgb)
+    return f"#{r:02x}{g:02x}{b:02x}"
 
 
 def _lin(c: float) -> float:
@@ -100,11 +101,11 @@ def suggest(fg: str, bg: str, target: float = AA_NORMAL) -> str | None:
     if contrast_ratio(fg, bg) >= target:
         return fg
     r, g, b = (v / 255 for v in parse_hex(fg))
-    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    h, light, s = colorsys.rgb_to_hls(r, g, b)
     best = None
     for direction in (1, -1):
         for step in range(1, 101):
-            nl = l + direction * step / 100
+            nl = light + direction * step / 100
             if not 0 <= nl <= 1:
                 break
             cand = to_hex([v * 255 for v in colorsys.hls_to_rgb(h, nl, s)])
@@ -160,8 +161,12 @@ def main(argv=None) -> int:
     ap.add_argument("--pairs", help="JSON file with a list of {name, fg, bg}")
     ap.add_argument("--title")
     args = ap.parse_args(argv)
-    html = open(args.template, encoding="utf-8").read()
-    pairs = json.load(open(args.pairs)) if args.pairs else None
+    with open(args.template, encoding="utf-8") as fh:
+        html = fh.read()
+    pairs = None
+    if args.pairs:
+        with open(args.pairs, encoding="utf-8") as fh:
+            pairs = json.load(fh)
     rows = audit(extract_root_vars(html), pairs)
     sys.stdout.write(render_markdown(rows, args.title))
     return 1 if any(not r.get("missing") and not r["aa"] for r in rows) else 0
