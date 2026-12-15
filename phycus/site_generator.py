@@ -14,6 +14,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from phycus.catalog import build_catalog, load_sidecars
+from phycus.jsonld import render_jsonld
 from phycus.metadata_parser import HFXMetadataParser
 
 
@@ -185,7 +186,7 @@ class StaticSiteGenerator:
         view = {**catalog, "datasets": [{**d, "slug": s} for d, s in zip(catalog["datasets"], slugs, strict=True)]}
         now = datetime.now().strftime("%Y-%m-%d %H:%M")
         template = self.env.get_template("index.html")
-        html_content = template.render(catalog=view, now=now)
+        html_content = template.render(catalog=view, jsonld=render_jsonld(catalog), now=now)
 
         # Create output directory if needed
         self.output_dir.mkdir(parents=True, exist_ok=True)
