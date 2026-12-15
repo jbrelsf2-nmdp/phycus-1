@@ -1,0 +1,72 @@
+[
+ {
+  "name": "ink/limestone",
+  "fg": "ink",
+  "bg": "limestone"
+ },
+ {
+  "name": "ink/sand",
+  "fg": "ink",
+  "bg": "sand"
+ },
+ {
+  "name": "muted/limestone",
+  "fg": "muted",
+  "bg": "limestone"
+ },
+ {
+  "name": "muted/sand",
+  "fg": "muted",
+  "bg": "sand"
+ },
+ {
+  "name": "muted/sand-2",
+  "fg": "muted",
+  "bg": "sand-2"
+ },
+ {
+  "name": "terracotta/limestone (link)",
+  "fg": "terracotta",
+  "bg": "limestone"
+ },
+ {
+  "name": "terracotta/sand",
+  "fg": "terracotta",
+  "bg": "sand"
+ },
+ {
+  "name": "terracotta-deep/limestone",
+  "fg": "terracotta-deep",
+  "bg": "limestone"
+ },
+ {
+  "name": "olive/limestone",
+  "fg": "olive",
+  "bg": "limestone"
+ },
+ {
+  "name": "olive-ink/sand-2",
+  "fg": "olive-ink",
+  "bg": "sand-2"
+ },
+ {
+  "name": "olive-deep/fig-leaf",
+  "fg": "olive-deep",
+  "bg": "fig-leaf"
+ },
+ {
+  "name": "limestone/terracotta (button)",
+  "fg": "limestone",
+  "bg": "terracotta"
+ },
+ {
+  "name": "limestone/olive-deep",
+  "fg": "limestone",
+  "bg": "olive-deep"
+ },
+ {
+  "name": "limestone/terracotta-dark",
+  "fg": "limestone",
+  "bg": "terracotta-dark"
+ }
+]

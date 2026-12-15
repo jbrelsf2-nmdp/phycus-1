@@ -1,0 +1,47 @@
+[
+ {
+  "name": "ink/bg",
+  "fg": "ink",
+  "bg": "bg"
+ },
+ {
+  "name": "ink/card",
+  "fg": "ink",
+  "bg": "card"
+ },
+ {
+  "name": "muted/bg",
+  "fg": "muted",
+  "bg": "bg"
+ },
+ {
+  "name": "muted/card",
+  "fg": "muted",
+  "bg": "card"
+ },
+ {
+  "name": "link/bg",
+  "fg": "link",
+  "bg": "bg"
+ },
+ {
+  "name": "link/card",
+  "fg": "link",
+  "bg": "card"
+ },
+ {
+  "name": "think/thbg",
+  "fg": "think",
+  "bg": "thbg"
+ },
+ {
+  "name": "card/btn (button)",
+  "fg": "card",
+  "bg": "btn"
+ },
+ {
+  "name": "card/accent",
+  "fg": "card",
+  "bg": "accent"
+ }
+]
