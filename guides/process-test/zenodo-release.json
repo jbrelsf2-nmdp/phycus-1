@@ -1,0 +1,25 @@
+{
+  "release_id": "process-test-v0.1.0",
+  "community": "sip-sandbox",
+  "metadata": {
+    "title": "PROCESS TEST - synthetic HLA haplotype frequencies (do not use)",
+    "description": "<p>Synthetic test data for rehearsing the HFX / Zenodo / PHYCUS publication process on the Zenodo sandbox. Derived from the HEGL_AFA example in hfx-tools. Not real population data.</p>",
+    "version": "0.1.0",
+    "license": "cc-by-4.0",
+    "creators": [
+      {"name": "Brelsford, Jason", "affiliation": "NMDP"}
+    ],
+    "keywords": ["HLA", "haplotype frequency", "HFX", "test"]
+  },
+  "files": [
+    "TSTA.freqs.gz",
+    "TSTB.freqs.gz",
+    "README.md",
+    "data-dictionary.md",
+    "inventory.csv",
+    "inventory.json",
+    "qc-summary.csv",
+    "provenance.csv",
+    "SHA256SUMS"
+  ]
+}
