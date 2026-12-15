@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bodhi leaf"><title>Ficus religiosa leaf (drip tip)</title>
+<path fill="var(--leaf,currentColor)" d="M32 52C10 52 5 34 12 25c6-7 15-3 18 5 1-10 1-18 2-27 1 9 1 17 2 27 3-8 12-12 18-5 7 9 2 27-20 27z"/>
+<g fill="none" stroke="var(--vein,#fff)" stroke-width="1.2" stroke-linecap="round"><path d="M32 8v44M32 46L19 35M32 46l13-11M32 36L22 28M32 36l10-8"/></g>
+<path fill="none" stroke="var(--bark,currentColor)" stroke-width="1.6" stroke-linecap="round" d="M32 52v9"/>
+</svg>

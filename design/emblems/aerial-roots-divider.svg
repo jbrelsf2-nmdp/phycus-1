@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 40" role="img" aria-label="Aerial roots divider"><title>Aerial roots divider</title>
+<path d="M0 3h480" stroke="var(--bark,currentColor)" stroke-width="2"/>
+<g fill="none" stroke="var(--bark,currentColor)" stroke-linecap="round"><path d="M40 3v26M96 3v18M150 3c0 14 6 20 6 32M210 3v30M240 3v14M270 3v30M330 3c0 14-6 20-6 32M384 3v18M440 3v26" stroke-width="1.4"/><path d="M0 38h480" stroke-width="1" stroke-dasharray="2 6"/></g>
+<g fill="var(--leaf,currentColor)"><circle cx="40" cy="31" r="2"/><circle cx="156" cy="37" r="2"/><circle cx="240" cy="19" r="2"/><circle cx="324" cy="37" r="2"/><circle cx="440" cy="31" r="2"/></g>
+</svg>
