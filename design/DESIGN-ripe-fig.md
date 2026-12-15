@@ -7,7 +7,7 @@ structure (header, headings, links, primary actions). Green marks orientation (s
 audience-card tops, detail-panel headings). Cream keeps long reading sessions comfortable.
 
 ## Audience rationale
-- **Researchers** need to scan and compare. The table has a sticky-feeling header style, alternating
+- **Researchers** need to scan and compare. The table has a distinct small-caps header row, alternating
   rows, right-aligned tabular numerals, visible sort affordances, and a keyboard-focusable scroll region.
 - **Contributors** get a numbered four-step path and one clear action ("How to contribute") above the data.
 - **Funders** see four headline figures in the header (datasets, collections, individuals, haplotypes),
