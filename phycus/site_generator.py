@@ -14,6 +14,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from phycus.catalog import build_catalog, load_sidecars
+from phycus.designs import DESIGNS, ORIGINAL, add_picker, page_name, template_name
 from phycus.jsonld import render_jsonld
 from phycus.metadata_parser import HFXMetadataParser
 
@@ -147,6 +148,8 @@ class StaticSiteGenerator:
         submission_dir: Path | str = "submission",
         output_dir: Path | str = "docs",
         catalog_dir: Path | str = "catalog",
+        design: str = ORIGINAL,
+        design_picker: bool = False,
     ):
         """Initialize site generator.
 
@@ -154,7 +157,13 @@ class StaticSiteGenerator:
             submission_dir: Directory containing HFX metadata files
             output_dir: Directory where HTML will be generated
             catalog_dir: Directory holding ``sidecars/`` (archive information per release)
+            design: Design rendered as ``index.html`` (see :mod:`phycus.designs`)
+            design_picker: Also write every other design to ``index-<key>.html`` and add a
+                "Design" menu to each page. Off by default, so the default build is unchanged.
         """
+        template_name(design)  # validates the key
+        self.design = design
+        self.design_picker = design_picker
         self.catalog_dir = Path(catalog_dir)
         self.submission_dir = Path(submission_dir)
         self.output_dir = Path(output_dir)
@@ -185,14 +194,21 @@ class StaticSiteGenerator:
         slugs = assign_slugs(catalog["datasets"])
         view = {**catalog, "datasets": [{**d, "slug": s} for d, s in zip(catalog["datasets"], slugs, strict=True)]}
         now = datetime.now().strftime("%Y-%m-%d %H:%M")
-        template = self.env.get_template("index.html")
-        html_content = template.render(catalog=view, jsonld=render_jsonld(catalog), now=now)
+        jsonld = render_jsonld(catalog)
+
+        def render_design(key: str) -> str:
+            html = self.env.get_template(template_name(key)).render(catalog=view, jsonld=jsonld, now=now)
+            return add_picker(html, key, self.design) if self.design_picker else html
 
         # Create output directory if needed
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
         # Everything is linked relatively, so the site works under a Pages path prefix.
-        (self.output_dir / "index.html").write_text(html_content, encoding="utf-8")
+        (self.output_dir / "index.html").write_text(render_design(self.design), encoding="utf-8")
+        if self.design_picker:
+            for key in DESIGNS:
+                if key != self.design:
+                    (self.output_dir / page_name(key, self.design)).write_text(render_design(key), encoding="utf-8")
         (self.output_dir / "catalog.json").write_text(
             json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
