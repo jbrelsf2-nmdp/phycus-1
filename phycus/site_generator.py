@@ -11,6 +11,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from phycus.catalog import build_catalog, load_sidecars
+from phycus.jsonld import render_jsonld
 from phycus.metadata_parser import HFXMetadataParser
 
 
@@ -71,6 +72,7 @@ class StaticSiteGenerator:
         template = self.env.get_template("index.html")
         html_content = template.render(
             catalog=catalog,
+            jsonld=render_jsonld(catalog),
             now=datetime.now().strftime("%Y-%m-%d %H:%M"),
         )
 

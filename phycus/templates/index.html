@@ -46,6 +46,9 @@
   .muted { color:var(--muted); } code { font-size:.82rem; }
   footer { color:var(--muted); font-size:.85rem; text-align:center; margin-top:36px; }
 </style>
+<script type="application/ld+json">
+{{ jsonld | safe }}
+</script>
 </head>
 <body>
 {%- macro fmt(n) -%}{{ "{:,}".format(n) if n is not none else "unknown" }}{%- endmacro -%}
