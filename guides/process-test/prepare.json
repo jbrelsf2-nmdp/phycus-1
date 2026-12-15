@@ -1,0 +1,23 @@
+{
+  "release_id": "process-test-v0.1.0",
+  "source_glob": "*.freqs.gz",
+  "drop_columns": ["Count"],
+  "populations_csv": "populations.csv",
+  "qc": {
+    "columns": {"haplotype": "Haplo", "frequency": "Freq"},
+    "population_from_filename": "^(?P<population>[A-Za-z0-9]+)\\.freqs\\.gz$",
+    "loci": ["A", "C", "B", "DRB1", "DQB1"],
+    "expected_fields": 2,
+    "separator": "~"
+  },
+  "document": {
+    "title": "PROCESS TEST - synthetic HLA haplotype frequencies (do not use)",
+    "summary": "Synthetic test data for rehearsing the HFX / Zenodo / PHYCUS publication process. Derived from the HEGL_AFA example in hfx-tools and renormalised. Not real population data.",
+    "sections": [
+      {"heading": "Purpose", "text": "Used only to test the submission process end to end on the Zenodo sandbox."}
+    ],
+    "columns": {"Haplo": "Five-locus haplotype, loci separated by ~", "Freq": "Estimated haplotype frequency"},
+    "haplotype_format": "A~C~B~DRB1~DQB1, IPD-IMGT/HLA allele names.",
+    "facts": {"Status": "test data"}
+  }
+}
